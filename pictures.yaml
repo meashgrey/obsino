@@ -18,8 +18,16 @@
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 pictures:
+  alkene-acid-hydration:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Alkene_hydration_reaction.svg"
+  alkene-epoxidation-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Epoxidation_butterfly_mechanism.svg"
+  alkene-ozonolysis-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Ozonolysis_mechanism.svg"
   alkyne-dissolving-metal-reduction:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Alkyne_reduction.svg"
+  alkyne-hydration-examples:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Hydration_of_alkynes.svg"
   amantadine-s31n-hbond-network:
     - "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f756/4972211/dcfe96b1acf8/PRO-25-1551-g001.jpg"
   amantadine-s31n-overlay:
@@ -40,6 +48,8 @@ pictures:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Butadiene-pi-MOs-Spartan-3D-balls.png"
   butane-conformations:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Butane_conformations_and_relative_energies.svg"
+  cip-priority-example:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/CIP_system_example.svg"
   cyclohexane-chair-skeletal:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Cyclohexane-chair-2D-stereo-skeletal.png"
   cyclohexane-ring-inversion:
@@ -100,10 +110,14 @@ pictures:
     - "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2351/3985860/39f4735fc3e7/bi-2014-000564_0005.jpg"
   ramachandran-plot-of-1ca2:
     - "https://a1.boltp.com/2026/06/18/6a33f6311af88.png"
+  rs-configuration:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/R_S_configuration.svg"
   sn1-reaction-coordinate:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Reaction_coordinate_diagram_for_SN1_reaction.png"
   sn1-stepwise-mechanism:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/SN1_reaction_mechanism1.svg"
+  sn2-electron-transfer:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/SN2_reaction.svg"
   sn2-orbital-interaction:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/SN2_reaction_orbitals_and_transition_state.svg"
   sonogashira-catalytic-cycle:
