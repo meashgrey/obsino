@@ -1,0 +1,104 @@
+---
+name: organic-notes
+description: >-
+  Continue the step-by-step organic chemistry study notes in Obsino. Use when
+  the user says "继续有机化学", "写下一节笔记", "卤代烃", or asks to add/continue
+  organic chemistry concepts in this repository. Reads PROGRESS.md, writes CUE
+  entries, updates the handbook order, validates, and updates the progress log.
+---
+
+# Organic Chemistry Notes
+
+This skill keeps a multi-session study project consistent. The durable state is
+`PROGRESS.md` at the repository root; chat history is not.
+
+## Session start
+
+1. Read `PROGRESS.md` completely.
+2. Run `git status --short` and `git log --oneline -5` in the worktree root.
+   Do not start from a dirty tree or a behind branch without telling the user.
+3. Identify the first unchecked item in `PROGRESS.md` §4. If the user named a
+   different topic, follow the user.
+4. Read the relevant textbook section. Prefer ferref:
+   `ferref show clayden2012organicchemistry`. Extract pages with
+   `pdftotext -f <first> -l <last> ~/.ferref/books/2nd-organic-chemistry-clayden.pdf -`.
+   For scanned pages, render with `pdftoppm` and read the images.
+
+## Writing one entry
+
+1. Choose the category:
+   - `concept/` — definitions, models, classes of compounds, mechanisms
+   - `principle/` — named reactions, preparations, methods
+   - `specific/` — a concrete case study
+   - `phenomenon/` — an observed effect
+2. Create `natural-science/chemistry/organic/<category>/<hyphen-case>.cue`:
+
+```cue
+package <category>
+
+<underscore_case>: {
+  content: """
+    First paragraph: what it is and why it matters.
+
+    === Section
+
+    Explanation with inline Typst math where useful, for example
+    $"C"^(delta+)–"X"^(delta-)$.
+
+    #table(
+      columns: 3,
+      align: (center, center, center),
+      [Heading], [Heading], [Heading],
+      [Cell], [Cell], [Cell],
+    )
+  """
+  related: ["concept/leaving-group", "principle/finkelstein-reaction"]
+}
+```
+
+3. Conventions:
+   - English prose, with a Chinese gloss for the key term on first use, e.g.
+     `alkyl halide (卤代烃)`.
+   - Element symbols upright in math; no italicized chemistry.
+   - Prefer `@preview/michem` structures or figures already registered in
+     `pictures.yaml`. Never invent a `figures://` label.
+   - Keep `related` paths real and within this module.
+4. Insert the file name (without `.cue`) into the matching `order` list in
+   `natural-science/chemistry/organic/resource.yaml`.
+
+## Validate
+
+```bash
+cd natural-science/chemistry/organic
+nix develop ../.. -c bash -lc \
+  'cue export natural-science.chemistry.organic/concept --out yaml >/dev/null'
+nix develop ../.. -c make package-export \
+  PACKAGE=natural-science.chemistry.organic DIR=concept TARGET=<underscore_case>
+```
+
+Repeat the export for `principle` when needed. Fix errors before committing.
+
+## Session end
+
+1. Update `PROGRESS.md`:
+   - tick completed items in §4;
+   - add new items if the reading revealed gaps;
+   - append a dated bullet to §6 with what changed and the exact next step.
+2. Stage only the files you touched. Commit with the project convention:
+
+```bash
+git add natural-science/chemistry/organic PROGRESS.md
+git commit -m ":test_tube: concept(organic): add alkyl halide overview"
+```
+
+3. Do **not** push, open a PR, or modify other worktrees unless asked.
+4. Reply to the user with: files added, validation result, and the next item.
+
+## Guardrails
+
+- One session should finish at most 3–5 entries. Stop and update the log rather
+  than producing low-quality bulk content.
+- Never delete or overwrite uncommitted user work. If the tree is dirty, ask.
+- Do not invent figures, page numbers, or citations.
+- If the source is ambiguous, write the uncertainty in `PROGRESS.md` instead of
+  presenting a guess as fact.

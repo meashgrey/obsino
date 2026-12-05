@@ -50,6 +50,7 @@ order:
     - "alkyne"
     - "acetylide"
     - "tautomerism"
+    - "alkyl-halide"
     - "leaving-group"
     - "sn2"
     - "sn1"
@@ -81,6 +82,8 @@ order:
     - "atropisomerism"
     - "stereospecificity"
     - "carbanion"
+    - "grignard-reagent"
+    - "organolithium-reagent"
     - "radical"
     - "carbene"
     - "activation-free-energy"
@@ -97,6 +100,7 @@ order:
     - "substitution-elimination-competition"
   principle:
     - "hydroboration-oxidation"
+    - "alkane-radical-halogenation"
     - "alkene-halogenation"
     - "alkene-ozonolysis"
     - "alkene-epoxidation"
@@ -116,6 +120,7 @@ order:
     - "sonogashira-coupling"
     - "copper-catalyzed-azide-alkyne-cycloaddition"
     - "strain-promoted-azide-alkyne-cycloaddition"
+    - "haloalkane-preparation"
     - "finkelstein-reaction"
     - "allylic-substitution"
   phenomenon:

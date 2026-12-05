@@ -169,3 +169,17 @@ scoped to Object Read only for `picbed`.
 
 Ad-hoc `image("https://...")` links are stored under `remote/<md5>.<ext>`.
 
+## Learning notes workflow
+
+This worktree is also the active workspace for step-by-step organic chemistry
+study notes. At the start of any session that touches
+`natural-science/chemistry/organic/`, read `PROGRESS.md` at the repository root.
+It records the current chapter, completed entries, the next queue, writing
+conventions, and the session handoff log. Update it before ending the session.
+
+Load the `organic-notes` skill for the full workflow. The short version is:
+read `PROGRESS.md`, write 1–3 CUE entries, add them to `resource.yaml`, run
+`cue export` and `make package-export`, then update the log and commit with the
+project's emoji commit convention.
+
+
