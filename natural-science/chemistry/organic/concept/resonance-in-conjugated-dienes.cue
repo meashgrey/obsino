@@ -21,6 +21,7 @@ resonance_in_conjugated_dienes: {
     four-orbital model. The second orbital is the HOMO and the third
     is the LUMO in the ground state. Orbital phases determine whether
     overlap between neighboring orbitals is constructive or destructive.
+    #figure(image("figures://butadiene-pi-orbitals", width: 65%), caption: [Planar cis butadiene orbital model. Ben Mills, public domain. #link("https://commons.wikimedia.org/wiki/File:Butadiene-pi-MOs-Spartan-3D-balls.png")[Source].])
   """
   related: ["concept/dienes-and-polyenes", "concept/sigma-and-pi-bonds"]
 }

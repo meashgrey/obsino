@@ -34,6 +34,10 @@ pictures:
     - "https://a1.boltp.com/2026/06/16/6a30d63dc30f9.png"
   beta-barrel-in-extra-superfolder-gfp:
     - "https://a1.boltp.com/2026/06/18/6a33f69db0d83.png"
+  butadiene-pi-orbitals:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Butadiene-pi-MOs-Spartan-3D-balls.png"
+  butane-conformations:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Butane_conformations_and_relative_energies.svg"
   electron-impact-ionisation:
     - "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Schematic_Diagram_of_Electron_Ionization_Instrumentation.svg/960px-Schematic_Diagram_of_Electron_Ionization_Instrumentation.svg.png"
   electrospray-ionisation:
@@ -78,3 +82,5 @@ pictures:
     - "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2351/3985860/39f4735fc3e7/bi-2014-000564_0005.jpg"
   ramachandran-plot-of-1ca2:
     - "https://a1.boltp.com/2026/06/18/6a33f6311af88.png"
+  sn2-orbital-interaction:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/SN2_reaction_orbitals_and_transition_state.svg"
