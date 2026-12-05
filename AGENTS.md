@@ -82,6 +82,12 @@ CUE knowledge entries follow this pattern:
 - **Assets**: Images (SVG/PNG/JPG), Typst figure scripts (`.typ`), or Docker /
   code samples in an `assets/` subdirectory, embedded via `read()`
 
+### Typst Math Typography
+
+- In math mode, wrap upright text in a quoted string, for example
+  `$upright("pK")_a$`.
+- For organic chemistry, prefer licensed external figures registered in `pictures.yaml` in lexicographic label order. Existing MiChem figures remain supported during migration.
+
 ### Source Code
 
 Some modules include runnable or verifiable source code in a `src/` directory:

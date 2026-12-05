@@ -69,6 +69,9 @@ package-export:
 	raw_content=$$(echo "$$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)) || exit 1; \
 	echo "$$raw_content" >> $(TEMP)
 	@echo "→ Formatting generated raw typst file content"
+	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
+		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
+	fi
 	@typstyle -i $(TEMP)
 	@echo "→ Temp typst file content:"
 	@cat $(TEMP)
@@ -85,8 +88,13 @@ single-export:
 	@echo "→ Starting to process single CUE file $(FILE)"
 	@echo "  Exporting CUE file to YAML and extracting $(CLASS).content"
 	@cat $(HEADER) > $(TEMP)
-	@cue export $(FILE) --out yaml | yq -r ".$(CLASS).content" >> $(TEMP)
+	@raw_content=$(cue export "$(FILE)" --out yaml | yq -r ".$(CLASS).content"); \
+	raw_content=$(printf '%s\n' "$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)) || exit 1; \
+	printf '%s\n' "$raw_content" >> $(TEMP)
 	@echo "→ Formatting generated raw typst file content"
+	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
+		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
+	fi
 	@typstyle -i $(TEMP)
 	@echo "→ Temp typst file content:"
 	@cat $(TEMP)
@@ -183,6 +191,9 @@ handbook:
 	\
 	# Format and compile the handbook
 	@echo "→ Formatting handbook with typstyle"
+	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
+		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
+	fi
 	@typstyle -i $(TEMP)
 	@if grep -Eq 'clio\.typ|/\.lib/clio/' "$(TEMP)"; then $(MAKE) clio-plugin; fi
 	@echo "→ Compiling handbook to PDF"

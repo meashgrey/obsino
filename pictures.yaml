@@ -18,6 +18,16 @@
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 pictures:
+  alkene-acid-hydration:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Alkene_hydration_reaction.svg"
+  alkene-epoxidation-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Epoxidation_butterfly_mechanism.svg"
+  alkene-ozonolysis-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Ozonolysis_mechanism.svg"
+  alkyne-dissolving-metal-reduction:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Alkyne_reduction.svg"
+  alkyne-hydration-examples:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Hydration_of_alkynes.svg"
   amantadine-s31n-hbond-network:
     - "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f756/4972211/dcfe96b1acf8/PRO-25-1551-g001.jpg"
   amantadine-s31n-overlay:
@@ -30,16 +40,42 @@ pictures:
     - "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-020-20542-0/MediaObjects/41467_2020_20542_Fig3_HTML.png"
   atmospheric-pressure-chemical-ionisation:
     - "https://upload.wikimedia.org/wikipedia/commons/c/cc/APCI_Source_With_Heated_Nebulizer.png"
+  benzene-pi-molecular-orbitals:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Benzene_pi_orbitals.jpg"
   beta-adrenergic-membrane-receptor:
     - "https://a1.boltp.com/2026/06/16/6a30d63dc30f9.png"
   beta-barrel-in-extra-superfolder-gfp:
     - "https://a1.boltp.com/2026/06/18/6a33f69db0d83.png"
+  butadiene-pi-orbitals:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Butadiene-pi-MOs-Spartan-3D-balls.png"
+  butane-conformations:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Butane_conformations_and_relative_energies.svg"
+  cip-priority-example:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/CIP_system_example.svg"
+  cyclohexane-chair-skeletal:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Cyclohexane-chair-2D-stereo-skeletal.png"
+  cyclohexane-ring-inversion:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Cyclohexane_ring_flip.svg"
+  cyclohexane-trans-diaxial-elimination:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/E2_14tBuchexCl.png"
+  e1-ionization-step:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Scheme_of_the_E1_elimination_reaction_mechanism_-_the_first_step.JPG"
+  e1cb-ethiofencarb-example:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/E1cB_Mechanism_Ethiofencarb2.svg"
+  e1cb-general-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/E1cB.svg"
+  e2-elimination-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Scheme_of_the_E2_elimination_reaction_mechanism.jpg"
   electron-impact-ionisation:
     - "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Schematic_Diagram_of_Electron_Ionization_Instrumentation.svg/960px-Schematic_Diagram_of_Electron_Ionization_Instrumentation.svg.png"
   electrospray-ionisation:
     - "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/ESI_positive_mode_%2821589986840%29.jpg/1280px-ESI_positive_mode_%2821589986840%29.jpg"
   electrostatic-structure-of-myoglobin:
     - "https://a1.boltp.com/2026/06/18/6a33f69db4a6e.png"
+  enolate-resonance:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Enolate_Resonance.svg"
+  fischer-monosaccharide-enantiomers:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Monosaccharide_stereoisomers.svg"
   hiv-assembly-budding:
     - "https://iiif.wellcomecollection.org/image/B0010024/full/760,/0/default.jpg"
   hiv-attachment-fusion:
@@ -58,6 +94,12 @@ pictures:
     - "https://iiif.wellcomecollection.org/image/B0010022/full/760,/0/default.jpg"
   hiv-translation:
     - "https://iiif.wellcomecollection.org/image/B0010023/full/760,/0/default.jpg"
+  hydroboration-oxidation-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Hydroboration-oxidation-mechanism.svg"
+  hydroboration-transition-state:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Hydroboration_mechanism_and_transition_state.svg"
+  hydrogen-orbitals-n5:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Hydrogen_Orbitals.png"
   interferon-oas-rnase-l:
     - "https://www.frontiersin.org/files/Articles/1287940/xml-images/fimmu-15-1287940-g004.webp"
   interferon-pkr:
@@ -78,3 +120,19 @@ pictures:
     - "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2351/3985860/39f4735fc3e7/bi-2014-000564_0005.jpg"
   ramachandran-plot-of-1ca2:
     - "https://a1.boltp.com/2026/06/18/6a33f6311af88.png"
+  rs-configuration:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/R_S_configuration.svg"
+  sn1-reaction-coordinate:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Reaction_coordinate_diagram_for_SN1_reaction.png"
+  sn1-stepwise-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/SN1_reaction_mechanism1.svg"
+  sn2-electron-transfer:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/SN2_reaction.svg"
+  sn2-orbital-interaction:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/SN2_reaction_orbitals_and_transition_state.svg"
+  sonogashira-catalytic-cycle:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Sonogashira_reaction_mechanism.png"
+  sp3-hybrid-orbitals:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Hybrydyzacja_sp3.svg"
+  water-molecular-dipole:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Water_molecule_-_structure_and_dipole_moment.png"
