@@ -26,8 +26,8 @@ FILE ?= <file>
 TARGET ?= <target>
 DIR ?= <directory>
 
-# Root directory
-ROOT := $(shell dirname $(shell readlink Makefile))
+# Root directory (resolves the symlinked Makefile back to the repository root)
+ROOT := $(patsubst %/,%,$(dir $(realpath $(firstword $(MAKEFILE_LIST)))))
 # Extract package name from cue.mod/module.cue file
 PACKAGE := $(shell cat cue.mod/module.cue | yq -r ".module")
 # Extract directory name for handbook postfix (used in handbook filename)
@@ -45,11 +45,11 @@ RESOURCE := resource.yaml
 PICTURES := $(ROOT)/pictures.yaml
 REMOTE_DOWNLOADS := download
 # Directories to ignore when generating handbook
-IGNORE_DIRS := cue.mod assets asset bin src
-# Resolve Bash from PATH; NixOS does not guarantee a /bin/bash path.
-SHELL := bash
+IGNORE_DIRS := cue.mod assets asset bin src $(REMOTE_DOWNLOADS)
+# Set shell to bash for compatibility
+SHELL := /usr/bin/env bash
 
-.PHONY: single-export package-export handbook clio-plugin clean clean-cache help
+.PHONY: single-export package-export handbook clio-plugin clean clean-cache sync-pictures publish-pictures help
 
 # Build Clio's Typst WASM plugin before compiling figures that import it.
 clio-plugin:
@@ -66,16 +66,16 @@ package-export:
 	@echo "  Exporting CUE package to YAML and extracting $(TARGET).content"
 	@cat $(HEADER) > $(TEMP)
 	@raw_content=$$(cue export $(PACKAGE)/$(DIR) --out yaml | yq -r ".$(TARGET).content"); \
-	raw_content=$$(echo "$$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)); \
+	raw_content=$$(echo "$$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)) || exit 1; \
 	echo "$$raw_content" >> $(TEMP)
 	@echo "→ Formatting generated raw typst file content"
+	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
+		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
+	fi
 	@typstyle -i $(TEMP)
 	@echo "→ Temp typst file content:"
 	@cat $(TEMP)
 	@if grep -Eq 'clio\.typ|/\.lib/clio/' "$(TEMP)"; then $(MAKE) clio-plugin; fi
-	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
-		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
-	fi
 	@echo "  Compiling typst file to $(TARGET).pdf"
 	@typst compile --root $(ROOT) $(TEMP) $(TARGET).pdf
 	@rm -f $(TEMP)
@@ -88,21 +88,20 @@ single-export:
 	@echo "→ Starting to process single CUE file $(FILE)"
 	@echo "  Exporting CUE file to YAML and extracting $(CLASS).content"
 	@cat $(HEADER) > $(TEMP)
-	@raw_content=$$(cue export "$(FILE)" --out yaml | yq -r ".$(CLASS).content"); \
-	raw_content=$$(printf '%s\n' "$$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)); \
-	printf '%s\n' "$$raw_content" >> $(TEMP)
+	@raw_content=$(cue export "$(FILE)" --out yaml | yq -r ".$(CLASS).content"); \
+	raw_content=$(printf '%s\n' "$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)) || exit 1; \
+	printf '%s\n' "$raw_content" >> $(TEMP)
 	@echo "→ Formatting generated raw typst file content"
+	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
+		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
+	fi
 	@typstyle -i $(TEMP)
 	@echo "→ Temp typst file content:"
 	@cat $(TEMP)
 	@if grep -Eq 'clio\.typ|/\.lib/clio/' "$(TEMP)"; then $(MAKE) clio-plugin; fi
-	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
-		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
-	fi
 	@echo "  Compiling typst file to $(RAW_CLASS).pdf"
 	@typst compile --root $(ROOT) $(TEMP) $(RAW_CLASS).pdf
 	@rm -f $(TEMP)
-	@rm -rf $(REMOTE_DOWNLOADS)
 	@echo "✅ successfully generate the pdf of content"
 
 # This subcommand exports all content into a comprehensive handbook PDF
@@ -173,7 +172,7 @@ handbook:
 			\
 			# Export file content and extract content property; \
 			raw_content=$$(cue export $(PACKAGE)/$$dir --out yaml | yq -r ".$$(basename $$file | sed -e 's/.cue//g' -e 's/-/_/g').content"); \
-			raw_content=$$(echo "$$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)); \
+			raw_content=$$(echo "$$raw_content" | $(ROOT)/.pipeline/process-content.sh --downloads $(REMOTE_DOWNLOADS)) || exit 1; \
 			echo "$$raw_content" >> $(TEMP); \
 			\
 			related=$$(cue export $(PACKAGE)/$$dir --out json | yq -r ".$$(basename $$file | sed -e 's/.cue//g' -e 's/-/_/g').related"); \
@@ -192,11 +191,11 @@ handbook:
 	\
 	# Format and compile the handbook
 	@echo "→ Formatting handbook with typstyle"
-	@typstyle -i $(TEMP)
-	@if grep -Eq 'clio\.typ|/\.lib/clio/' "$(TEMP)"; then $(MAKE) clio-plugin; fi
 	@if grep -Eq 'michem\.' "$(TEMP)" && ! grep -q '@preview/michem:0.1.0' "$(TEMP)"; then \
 		sed -i '1i#import "@preview/michem:0.1.0" as michem' "$(TEMP)"; \
 	fi
+	@typstyle -i $(TEMP)
+	@if grep -Eq 'clio\.typ|/\.lib/clio/' "$(TEMP)"; then $(MAKE) clio-plugin; fi
 	@echo "→ Compiling handbook to PDF"
 	@typst compile --root $(ROOT) $(TEMP) handbook-$(HANDBOOK_POSTFIX).pdf
 	@echo "→ Cleaning up temporary files"
@@ -207,13 +206,8 @@ handbook:
 # Clean up generated PDF files
 clean:
 	@echo "→ Cleaning up generated PDF files"
-	@if ls *.pdf >/dev/null 2>&1 || ls temp.typ >/dev/null 2>&1 || ls download/ >/dev/null 2>&1; then \
-		rm -f *.pdf temp.typ; \
-		rm -rf download; \
-		echo "✅ clean successfully"; \
-	else \
-		echo "❌ failed to clean because there are no matched files"; \
-	fi
+	@rm -f *.pdf $(TEMP)
+	@rm -rf $(REMOTE_DOWNLOADS)
 
 # Clean cached downloads (figures and remote images)
 clean-cache:
@@ -223,6 +217,16 @@ clean-cache:
 	else \
 		echo "No cache to clear"; \
 	fi
+
+# Publish the pictures referenced by pictures.yaml to Cloudflare R2
+sync-pictures:
+	@echo "→ Synchronising pictures with Cloudflare R2"
+	@bash "$(ROOT)/.scripts/sync-pictures.sh"
+
+# Push every locally cached picture to R2, overwriting existing objects
+publish-pictures:
+	@echo "→ Publishing cached pictures to Cloudflare R2 (overwrite)"
+	@bash "$(ROOT)/.scripts/sync-pictures.sh" --force
 
 # Display help information for available subcommands
 help:
