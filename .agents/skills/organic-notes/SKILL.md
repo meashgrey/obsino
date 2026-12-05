@@ -3,21 +3,23 @@ name: organic-notes
 description: >-
   Continue the step-by-step organic chemistry study notes in Obsino. Use when
   the user says "继续有机化学", "写下一节笔记", "卤代烃", or asks to add/continue
-  organic chemistry concepts in this repository. Reads PROGRESS.md, writes CUE
-  entries, updates the handbook order, validates, and updates the progress log.
+  organic chemistry concepts in this repository. Reads the progress file at
+  ~/Projects/playground/PROGRESS.md, writes CUE entries, updates the handbook
+  order, validates, and updates the progress log.
 ---
 
 # Organic Chemistry Notes
 
 This skill keeps a multi-session study project consistent. The durable state is
-`PROGRESS.md` at the repository root; chat history is not.
+`~/Projects/playground/PROGRESS.md`, which is deliberately outside every git
+repository; chat history is not state.
 
 ## Session start
 
-1. Read `PROGRESS.md` completely.
+1. Read `~/Projects/playground/PROGRESS.md` completely.
 2. Run `git status --short` and `git log --oneline -5` in the worktree root.
    Do not start from a dirty tree or a behind branch without telling the user.
-3. Identify the first unchecked item in `PROGRESS.md` §4. If the user named a
+3. Identify the first unchecked item in the progress file §4. If the user named a
    different topic, follow the user.
 4. Read the relevant textbook section. Prefer ferref:
    `ferref show clayden2012organicchemistry`. Extract pages with
@@ -80,14 +82,14 @@ Repeat the export for `principle` when needed. Fix errors before committing.
 
 ## Session end
 
-1. Update `PROGRESS.md`:
+1. Update `~/Projects/playground/PROGRESS.md`:
    - tick completed items in §4;
    - add new items if the reading revealed gaps;
    - append a dated bullet to §6 with what changed and the exact next step.
 2. Stage only the files you touched. Commit with the project convention:
 
 ```bash
-git add natural-science/chemistry/organic PROGRESS.md
+git add natural-science/chemistry/organic
 git commit -m ":test_tube: concept(organic): add alkyl halide overview"
 ```
 
@@ -100,5 +102,6 @@ git commit -m ":test_tube: concept(organic): add alkyl halide overview"
   than producing low-quality bulk content.
 - Never delete or overwrite uncommitted user work. If the tree is dirty, ask.
 - Do not invent figures, page numbers, or citations.
-- If the source is ambiguous, write the uncertainty in `PROGRESS.md` instead of
-  presenting a guess as fact.
+- If the source is ambiguous, write the uncertainty in the progress file instead
+  of presenting a guess as fact.
+- Never stage or commit the progress file; it lives outside the repository.
