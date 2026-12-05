@@ -40,6 +40,8 @@ pictures:
     - "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-020-20542-0/MediaObjects/41467_2020_20542_Fig3_HTML.png"
   atmospheric-pressure-chemical-ionisation:
     - "https://upload.wikimedia.org/wikipedia/commons/c/cc/APCI_Source_With_Heated_Nebulizer.png"
+  benzene-pi-molecular-orbitals:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Benzene_pi_orbitals.jpg"
   beta-adrenergic-membrane-receptor:
     - "https://a1.boltp.com/2026/06/16/6a30d63dc30f9.png"
   beta-barrel-in-extra-superfolder-gfp:
@@ -54,6 +56,14 @@ pictures:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Cyclohexane-chair-2D-stereo-skeletal.png"
   cyclohexane-ring-inversion:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Cyclohexane_ring_flip.svg"
+  cyclohexane-trans-diaxial-elimination:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/E2_14tBuchexCl.png"
+  e1-ionization-step:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/Scheme_of_the_E1_elimination_reaction_mechanism_-_the_first_step.JPG"
+  e1cb-ethiofencarb-example:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/E1cB_Mechanism_Ethiofencarb2.svg"
+  e1cb-general-mechanism:
+    - "https://commons.wikimedia.org/wiki/Special:FilePath/E1cB.svg"
   e2-elimination-mechanism:
     - "https://commons.wikimedia.org/wiki/Special:FilePath/Scheme_of_the_E2_elimination_reaction_mechanism.jpg"
   electron-impact-ionisation:
