@@ -180,7 +180,11 @@ git, so never stage or commit it. Update it before ending the session.
 
 Load the `organic-notes` skill for the full workflow. The short version is:
 read the progress file, write 1–3 CUE entries, add them to `resource.yaml`, run
-`cue export` and `make package-export`, then update the log and commit with the
-project's emoji commit convention.
+`make format` in the module, run `cue export` and `make package-export`, then
+update the log and commit with the project's emoji commit convention.
+
+CUE payloads are formatted to 80 columns. `make format` (or the
+`nix run .#fmt-content` app) runs `.scripts/format-cue.py` and then
+`.scripts/reflow-cue.py`; `make format-check` verifies both without writing.
 
 

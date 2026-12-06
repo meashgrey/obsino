@@ -49,7 +49,7 @@ IGNORE_DIRS := cue.mod assets asset bin src $(REMOTE_DOWNLOADS)
 # Set shell to bash for compatibility
 SHELL := /usr/bin/env bash
 
-.PHONY: single-export package-export handbook clio-plugin clean clean-cache sync-pictures publish-pictures help
+.PHONY: single-export package-export handbook clio-plugin clean clean-cache sync-pictures publish-pictures format format-check help
 
 # Build Clio's Typst WASM plugin before compiling figures that import it.
 clio-plugin:
@@ -228,9 +228,33 @@ publish-pictures:
 	@echo "→ Publishing cached pictures to Cloudflare R2 (overwrite)"
 	@bash "$(ROOT)/.scripts/sync-pictures.sh" --force
 
+# Format every CUE file under the current module: project formatter, then 80-column reflow
+CUE_FILES := $(shell find "$(CURDIR)" -name '*.cue' -not -path '*/cue.mod/*')
+
+format:
+	@echo "→ Formatting $(words $(CUE_FILES)) CUE files under $(CURDIR)"
+	@python3 "$(ROOT)/.scripts/format-cue.py" $(CUE_FILES)
+	@python3 "$(ROOT)/.scripts/reflow-cue.py" $(CUE_FILES)
+	@python3 "$(ROOT)/.scripts/format-cue.py" --check $(CUE_FILES)
+	@python3 "$(ROOT)/.scripts/reflow-cue.py" --check $(CUE_FILES)
+	@echo "✅ CUE files are formatted"
+
+# Report CUE files that need formatting without writing changes
+format-check:
+	@python3 "$(ROOT)/.scripts/format-cue.py" --check $(CUE_FILES)
+	@python3 "$(ROOT)/.scripts/reflow-cue.py" --check $(CUE_FILES)
+	@echo "✅ CUE files are formatted"
+
 # Display help information for available subcommands
 help:
 	@echo    "Available subcommands: "
+	@echo -e " \033[32m format \033[0m"
+	@echo    ""
+	@echo    "  → format runs cue fmt via .scripts/format-cue.py, reflows every"
+	@echo    "    content and figure_part literal to 80 columns via"
+	@echo    "    .scripts/reflow-cue.py, then verifies both checks pass."
+	@echo    "    Use format-check to report without writing."
+	@echo    ""
 	@echo -e " \033[32m single-export FILE=<single-file-name> \033[0m"
 	@echo    ""
 	@echo    "  → single-export will export content property of single CUE file"

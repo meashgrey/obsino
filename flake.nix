@@ -46,6 +46,15 @@
           '';
         };
 
+        fmt-content = pkgs.writeShellApplication {
+          name = "fmt-content";
+          runtimeInputs = with pkgs; [ git python3 typstyle ];
+          text = ''
+            root="$(git rev-parse --show-toplevel)"
+            exec python3 "$root/.scripts/reflow-cue.py" "$@"
+          '';
+        };
+
         handbook = pkgs.writeShellApplication {
           name = "handbook";
           runtimeInputs = with pkgs; [

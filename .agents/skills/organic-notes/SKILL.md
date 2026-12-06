@@ -65,13 +65,30 @@ package <category>
    - Prefer `@preview/michem` structures or figures already registered in
      `pictures.yaml`. Never invent a `figures://` label.
    - Keep `related` paths real and within this module.
+   - Keep every physical line within 80 columns. `make format` enforces this;
+     only single unbreakable tokens such as image URLs may exceed it.
 4. Insert the file name (without `.cue`) into the matching `order` list in
-   `natural-science/chemistry/organic/resource.yaml`.
+   `natural-science/chemistry/organic/resource.yaml`. The order follows the
+   study path, not alphabetical order.
+
+## Format
+
+Run the formatter after writing or editing any CUE file. It applies the
+project's `cue fmt` wrapper and then reflows Typst payloads to 80 columns:
+
+```bash
+cd natural-science/chemistry/organic
+nix develop ../.. -c make format
+```
+
+`make format-check` reports files that still need work without writing them.
+Run the two steps in this order; running only one lets the other revert it.
 
 ## Validate
 
 ```bash
 cd natural-science/chemistry/organic
+nix develop ../.. -c make format
 nix develop ../.. -c bash -lc \
   'cue export natural-science.chemistry.organic/concept --out yaml >/dev/null'
 nix develop ../.. -c make package-export \
