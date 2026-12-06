@@ -24,11 +24,10 @@ electron_shells_subshells_and_orbitals: {
 
     === 2. Subshells: types within a shell
 
-    A *subshell* is a group of orbitals within a shell. Subshells are named
-    $s$, $p$, $d$, and $f$. The shell number comes first, so $1s$ means the
-    $s$ subshell in shell 1, and $2p$ means the $p$ subshell in shell 2.
-    Shell 1 has only $1s$; shell 2 has $2s$ and $2p$; shell 3 has $3s$,
-    $3p$, and $3d$.
+    A *subshell* is a group of orbitals within a shell. Subshells are named $s$,
+    $p$, $d$, and $f$. The shell number comes first, so $1s$ means the $s$
+    subshell in shell 1, and $2p$ means the $p$ subshell in shell 2. Shell 1 has
+    only $1s$; shell 2 has $2s$ and $2p$; shell 3 has $3s$, $3p$, and $3d$.
 
     The labels $s$, $p$, $d$, and $f$ distinguish subshell types and their
     characteristic angular shapes. They do not mean shells or individual
@@ -37,7 +36,7 @@ electron_shells_subshells_and_orbitals: {
     #let subshell-shapes = "assets/typst/subshell-orbital-shapes.typ"
     #eval(
       str(read(subshell-shapes)),
-      mode: "markup"
+      mode: "markup",
     )
 
     #align(center)[
@@ -53,16 +52,16 @@ electron_shells_subshells_and_orbitals: {
     ]
 
     These drawings are simplified two-dimensional views of common orbital
-    shapes. The two colors distinguish opposite wavefunction phases; they do
-    not represent positive and negative electric charge. The orbitals in a
-    subshell share a shape type but can point in different directions. The
-    $f$ drawing shows one representative shape; $f$ orbitals have several
-    possible shapes, some with a different number and arrangement of lobes.
+    shapes. The two colors distinguish opposite wavefunction phases; they do not
+    represent positive and negative electric charge. The orbitals in a subshell
+    share a shape type but can point in different directions. The $f$ drawing
+    shows one representative shape; $f$ orbitals have several possible shapes,
+    some with a different number and arrangement of lobes.
 
     === 3. Orbitals: states that hold electrons
 
-    An *orbital* is one allowed electron state in a subshell. It is described
-    by a wavefunction; the squared magnitude of that wavefunction gives the
+    An *orbital* is one allowed electron state in a subshell. It is described by
+    a wavefunction; the squared magnitude of that wavefunction gives the
     probability density for finding the electron. An orbital drawing usually
     shows a boundary around a region where the electron is likely to be found.
     It is not a hard wall and does not show a route that the electron travels.
@@ -92,11 +91,10 @@ electron_shells_subshells_and_orbitals: {
     hybridization then help describe how these valence states form molecular
     bonds.
 
-    Keep the hierarchy straight: a shell contains subshells, a subshell
-    contains orbitals, and each orbital holds up to two electrons. The next
-    concept uses this vocabulary to explain atomic and molecular orbitals in
-    covalent bonds.
-  """
+    Keep the hierarchy straight: a shell contains subshells, a subshell contains
+    orbitals, and each orbital holds up to two electrons. The next concept uses
+    this vocabulary to explain atomic and molecular orbitals in covalent bonds.
+    """
   related: [
     "concept/hunds-rule-and-subshell-energy-order",
     "concept/atomic-and-molecular-orbitals",

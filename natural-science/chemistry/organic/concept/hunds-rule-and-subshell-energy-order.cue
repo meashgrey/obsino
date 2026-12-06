@@ -9,8 +9,8 @@ hunds_rule_and_subshell_energy_order: {
 
     === Hund's rule: spread out before pairing
 
-    A subshell such as $2p$ contains several orbitals with the same energy in
-    an isolated atom. The three $2p$ orbitals are equal in energy, so they are
+    A subshell such as $2p$ contains several orbitals with the same energy in an
+    isolated atom. The three $2p$ orbitals are equal in energy, so they are
     called *degenerate orbitals*. Hund's rule says that electrons occupy these
     equal-energy orbitals one at a time, with parallel spins, before they pair
     up in one orbital.
@@ -44,8 +44,8 @@ hunds_rule_and_subshell_energy_order: {
     lowest-energy available orbitals first. In many-electron atoms, subshell
     energies depend on both shell number and subshell type. Electron shielding
     and penetration make the energies of subshells from different shells close
-    enough to interleave. Therefore, electrons do not simply fill every
-    subshell in order of shell number.
+    enough to interleave. Therefore, electrons do not simply fill every subshell
+    in order of shell number.
 
     A useful approximate filling order for many neutral atoms is:
 
@@ -65,29 +65,29 @@ hunds_rule_and_subshell_energy_order: {
     For example, potassium is commonly written $["Ar"] 4s^1$ and calcium
     $["Ar"] 4s^2$; the $4s$ subshell starts filling before $3d$. Once the $3d$
     subshell is occupied, the relative energies shift. When transition-metal
-    atoms form positive ions, $4s$ electrons are generally removed before
-    $3d$ electrons. Thus, "fills first" does not always mean "is removed last."
+    atoms form positive ions, $4s$ electrons are generally removed before $3d$
+    electrons. Thus, "fills first" does not always mean "is removed last."
 
     === How to use the two rules together
 
-    First use the approximate energy order to choose which subshell receives
-    the next electron. Then, when that subshell has multiple equal-energy
-    orbitals, apply Hund's rule to distribute electrons among them. Finally,
-    remember the Pauli rule: no orbital holds more than two electrons, and two
-    electrons in one orbital have opposite spins.
+    First use the approximate energy order to choose which subshell receives the
+    next electron. Then, when that subshell has multiple equal-energy orbitals,
+    apply Hund's rule to distribute electrons among them. Finally, remember the
+    Pauli rule: no orbital holds more than two electrons, and two electrons in
+    one orbital have opposite spins.
 
-    This gives the basic logic behind electron configurations. Organic
-    chemistry uses these configurations to identify valence electrons and then
-    uses bonding models, such as hybridization, to describe how those electrons
-    form bonds.
-  """
+    This gives the basic logic behind electron configurations. Organic chemistry
+    uses these configurations to identify valence electrons and then uses
+    bonding models, such as hybridization, to describe how those electrons form
+    bonds.
+    """
   figure_part_aufbau_energy_order: """
     #let aufbau-energy-order = "assets/typst/aufbau-energy-order.typ"
     #eval(
       str(read(aufbau-energy-order)),
-      mode: "markup"
+      mode: "markup",
     )
-  """
+    """
   related: [
     "concept/electron-shells-subshells-and-orbitals",
     "concept/atomic-and-molecular-orbitals",

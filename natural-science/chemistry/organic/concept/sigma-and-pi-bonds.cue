@@ -12,8 +12,8 @@ sigma_and_pi_bonds: {
     line joining the nuclei.
 
     A carbon–carbon double bond therefore consists of *one σ bond and one π
-    bond*; it is not two σ bonds. A triple bond consists of one σ bond and two
-    π bonds.
+    bond*; it is not two σ bonds. A triple bond consists of one σ bond and two π
+    bonds.
 
     \(figure_part_sigma_pi_examples)
 
@@ -26,14 +26,14 @@ sigma_and_pi_bonds: {
     atoms. The π electrons then spread over that region instead of belonging to
     only one double bond. In 1,3-butadiene this gives the central C2–C3 bond
     partial double-bond character, as described by resonance contributors.
-  """
+    """
   figure_part_sigma_pi_examples: """
     #let sigma-pi-examples = "assets/typst/sigma-pi-examples.typ"
     #eval(
       str(read(sigma-pi-examples)),
-      mode: "markup"
+      mode: "markup",
     )
-  """
+    """
   related: [
     "concept/atomic-and-molecular-orbitals",
     "concept/dienes-and-polyenes",
