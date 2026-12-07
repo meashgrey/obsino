@@ -163,3 +163,73 @@ scoped to Object Read only for `picbed`.
 
 Ad-hoc `image("https://...")` links are stored under `remote/<md5>.<ext>`.
 
+
+## Commit Convention
+
+Every commit message is one line, English, imperative, and follows the same
+grammar. The leading emoji names the broad domain; the category names the kind
+of change; the field names the subject without spaces.
+
+```text
+<emoji> <category>(<field>): <description>
+```
+
+Rules:
+
+- `category` is a single token, never a path and never joined by a slash. Use
+  the CUE directory names that already exist in a module — `concept`,
+  `principle`, `specific`, `phenomenon`, `law`, `proof`, `desire` — or a change
+  category such as `feat`, `fix`, `chore`, `style`, `docs`, `test`.
+- `field` is the concrete subject or module, in hyphen-case when it has several
+  words: `organic-chemistry`, `classical-electromagnetism`, `plang-dart`.
+- No Chinese in the message. No trailing period.
+- One commit, one topic. Split unrelated knowledge entries into separate
+  commits so the history stays reviewable.
+
+### Domain emoji
+
+| Emoji | Domain | Typical field |
+| --- | --- | --- |
+| 🧪 | chemistry | `organic-chemistry`, `medicinal-chemistry` |
+| 🧬 | biology / life science | `biochemistry`, `molecular-biology` |
+| 🧭 | physics | `classical-electromagnetism`, `classical-mechanics` |
+| 🎲 | probability and statistics | `probability` |
+| 🤖 | machine learning | `ml` |
+| 🔩 | formal verification and proof assistants | `lean4` |
+| 👾 | programming languages | `plang-dart`, `plang-r`, `plang-common-lisp` |
+| 💊 | pharmacy and clinical work | `pharmaceutics`, `medicinal-chemistry` |
+| 🤍 | healthcare and physiology | `healthcare` |
+| 🕸️ | security | `web` |
+| 🎨 | formatting and layout style | any |
+| 🐛 | bug fix | any |
+| 💚 | CI configuration | `ci` |
+| ❄️ | Nix / flake / toolchain | `nix` |
+| 📝 | documentation | `docs` |
+| 🚚 | moves, renames, deletions | `chore` |
+
+A commit that introduces or changes a specific knowledge entry uses its domain
+emoji with `concept`, `principle`, `specific`, `law` or `proof`:
+
+```text
+🧪 concept(organic-chemistry): add alkyl halide overview
+👾 concept(plang-dart): introduce mixin linearization order
+🧭 law(classical-electromagnetism): add Coulomb's law
+```
+
+A commit that repairs infrastructure uses the tooling emoji with `feat` or
+`fix`:
+
+```text
+❄️ fix(nix): pin the clio submodule build
+💚 fix(ci): run the picture check before merge
+🐛 fix(makefile): handle hyphenated cue file names
+```
+
+Anything that does not fit a knowledge entry or an infrastructure fix — a
+module bootstrap, a script, a workflow improvement — uses its tooling emoji with
+`feat` or `chore`:
+
+```text
+👾 feat(plang-dart): bootstrap the Dart module
+🎨 chore(style): wrap CUE payloads at 80 columns
+```
