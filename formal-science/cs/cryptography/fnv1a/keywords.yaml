@@ -1,0 +1,17 @@
+# Queryable metadata for this leaf.
+title: "Statistical Anatomy of FNV-1a"
+topic: "Cryptography and Hash Functions"
+object: "FNV-1a hash function"
+report: "report/fnv1a-report.typ"
+keywords:
+  - "FNV-1a"
+  - "hash function"
+  - "avalanche"
+  - "algebraic degree"
+  - "Walsh transform"
+  - "Boolean functions"
+  - "modular arithmetic"
+  - "birthday paradox"
+  - "chi-square"
+  - "non-cryptographic hash"
+  - "reproducibility"
