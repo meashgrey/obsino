@@ -12,9 +12,9 @@
 
 ## ✨ Features
 
-**Obsino** is a digital knowledge tree — a personal knowledge base organized by
-academic discipline. Knowledge is written directly as standalone
-**inquiry-based learning articles in [Typst](https://typst.app/)**.
+**Obsino** is a digital knowledge tree - a personal knowledge base organized by
+academic discipline. Each topic/object is written as one standalone
+**inquiry-based report in [Typst](https://typst.app/)**.
 
 Domain branches remain separate:
 
@@ -27,48 +27,52 @@ Domain branches remain separate:
 
 ## 🌱 Leaf-node structure
 
-Each **topic** and **object** lives as one leaf folder:
+Each **topic** and **object** lives as one leaf folder with one report:
 
 ```text
 <domain>/<field>/<branch>/<object-slug>/
-├── article.typ   # inquiry-based learning article
-├── src/          # source code, models, scripts, data
-└── report/       # inquiry reports and generated outputs
+├── src/                               # source code, models, scripts, data
+└── report/                            # one report and its figures
+    ├── <object-slug>-report.typ       # the single report, named after the object
+    └── figures/                       # local figures
+        └── source.yaml                # provenance record for every figure
 ```
 
-- One topic and one object per leaf; folder names use hyphen-case.
-- `article.typ` is a standalone Typst document organized around an inquiry
-  cycle: essential question → prior knowledge → observation → hypothesis →
-  investigation → explanation → evaluation → reflection → sources.
-- `src/` holds the repository-local code or data used in the inquiry.
-- `report/` holds written reports and generated results.
-- The root `.templates/` folder contains the leaf skeleton, article template,
-  and report template.
+- One topic and one object per leaf; folder and report names use hyphen-case.
+- `<object-slug>-report.typ` is the single standalone Typst report, organized
+  by essential question, background and hypothesis, investigation and evidence,
+  discussion, conclusion, and references.
+- `src/` holds repository-local code or data used in the report.
+- `report/figures/` holds local figures; `source.yaml` records each image's
+  source, DOI, license, and local PDF path.
+- The root `.templates/` folder contains the leaf skeleton and report template.
 
 Organic chemistry is the first migrated branch:
-`natural-science/chemistry/organic/`. It has no object leaves yet; copy
-`.templates/` into that branch when the first object is added.
+`natural-science/chemistry/organic/`. Its first object leaf is
+`sn2-reaction/`, with report
+`report/sn2-reaction-report.typ`.
 
 ## ❄️ Build
 
 ```bash
 nix develop
-typst compile natural-science/chemistry/organic/<object-slug>/article.typ
-typst compile natural-science/chemistry/organic/<object-slug>/report/report.typ
+typst compile natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
 ```
 
 Format a Typst source file:
 
 ```bash
-typstyle -i natural-science/chemistry/organic/<object-slug>/article.typ
+typstyle -i natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
 ```
 
 ## ♻️ Authoring
 
-1. Copy `.templates/` to a new leaf folder under the relevant domain branch.
-2. Replace the prompts in `article.typ` with a real inquiry.
-3. Put code and data in `src/`, reports in `report/`.
-4. Compile and format with the commands above.
+1. Copy `.templates/` into a new leaf folder under the relevant domain branch.
+2. Rename `report/report.typ` to `report/<object-slug>-report.typ`.
+3. Replace the prompts with a completed inquiry report.
+4. Put code and data in `src/`, figures in `report/figures/`, and record every
+   figure source in `report/figures/source.yaml`.
+5. Compile and format with the commands above.
 
 #### 📝 License
 

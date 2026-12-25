@@ -83,7 +83,7 @@ PR body contains backticks and other shell-sensitive characters that break hered
 ```markdown
 ## Summary
 
-<Concise summary derived from commit messages — 1-3 sentences about what
+<Concise summary derived from commit messages - 1-3 sentences about what
 this PR does and why.>
 
 ## Type of Change

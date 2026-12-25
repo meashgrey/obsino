@@ -32,15 +32,15 @@
 
 ```bash
 # Example:
-- natural-science/chemistry/organic/<object-slug>/article.typ
+- natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
 - natural-science/chemistry/organic/<object-slug>/src/...
 ```
 
 ## Testing
 
-- [ ] Typst article compiles without errors
+- [ ] Typst report compiles without errors
 - [ ] Code in `src/` runs successfully
-- [ ] Reports in `report/` compile or are attached as expected
+- [ ] Figures and source records in `report/figures/` are complete
 - [ ] `typstyle` formatting checked
 
 ## Screenshots (if applicable)
