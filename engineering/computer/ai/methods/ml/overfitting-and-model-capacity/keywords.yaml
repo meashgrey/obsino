@@ -1,0 +1,16 @@
+# Queryable metadata for this leaf.
+title: "Overfitting, Underfitting, and Model Capacity"
+topic: "Machine Learning"
+object: "Generalization error and model capacity"
+report: "report/overfitting-and-model-capacity-report.typ"
+keywords:
+  - "overfitting"
+  - "underfitting"
+  - "generalization error"
+  - "training error"
+  - "model capacity"
+  - "hypothesis space"
+  - "polynomial regression"
+  - "i.i.d. assumption"
+  - "bias-variance"
+  - "regularization"

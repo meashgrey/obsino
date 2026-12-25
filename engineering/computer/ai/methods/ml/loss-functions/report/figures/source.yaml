@@ -1,0 +1,12 @@
+# Source records for local figures in report/figures/.
+
+- file: loss-comparison.svg
+  source:
+    kind: generated
+    title: "L1 and L2 losses with their gradients"
+    script: "../../src/loss_comparison.py"
+    command: "uv run --directory src python loss_comparison.py"
+    description: "Loss and gradient curves for absolute error and half squared error as functions of the residual."
+  generator: "numpy + matplotlib"
+  format: svg
+  license: "Project-local generated figure"

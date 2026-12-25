@@ -1,0 +1,16 @@
+# Queryable metadata for this leaf.
+title: "Loss Functions: L1 Loss versus L2 Loss"
+topic: "Machine Learning"
+object: "Absolute-error and squared-error losses"
+report: "report/loss-functions-report.typ"
+keywords:
+  - "loss function"
+  - "L1 loss"
+  - "L2 loss"
+  - "MAE"
+  - "MSE"
+  - "residual"
+  - "outlier robustness"
+  - "Gaussian likelihood"
+  - "Laplace likelihood"
+  - "gradient"

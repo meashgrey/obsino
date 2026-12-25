@@ -1,0 +1,9 @@
+[project]
+name = "obsino-softmax-regression"
+version = "0.1.0"
+description = "Synthetic softmax regression experiment for Obsino"
+requires-python = ">=3.12"
+dependencies = [
+  "matplotlib>=3.9",
+  "numpy>=1.26",
+]

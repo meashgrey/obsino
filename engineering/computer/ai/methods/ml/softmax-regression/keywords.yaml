@@ -1,0 +1,15 @@
+# Queryable metadata for this leaf.
+title: "Softmax Regression for Multi-Class Classification"
+topic: "Machine Learning"
+object: "Softmax regression"
+report: "report/softmax-regression-report.typ"
+keywords:
+  - "softmax regression"
+  - "multi-class classification"
+  - "softmax function"
+  - "one-hot encoding"
+  - "cross-entropy loss"
+  - "logistic regression"
+  - "decision boundary"
+  - "fully connected layer"
+  - "gradient descent"

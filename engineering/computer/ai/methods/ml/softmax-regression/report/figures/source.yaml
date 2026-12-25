@@ -1,0 +1,13 @@
+# Source records for local figures in report/figures/.
+
+- file: softmax-classification.svg
+  source:
+    kind: generated
+    title: "Softmax regression decision regions on a synthetic three-class dataset"
+    script: "../../src/softmax_regression.py"
+    command: "uv run --directory src python softmax_regression.py"
+    seed: 20261226
+    description: "Three Gaussian classes in two feature dimensions fitted by a linear softmax classifier optimized with gradient descent."
+  generator: "numpy + matplotlib"
+  format: svg
+  license: "Project-local generated figure"

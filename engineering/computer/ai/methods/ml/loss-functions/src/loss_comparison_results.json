@@ -1,0 +1,15 @@
+{
+  "sample_residuals": [
+    -1.0,
+    1.0,
+    -1.0,
+    1.0,
+    10.0
+  ],
+  "L1_mean_loss": 2.8,
+  "L2_mean_loss": 10.4,
+  "median_residual": 1.0,
+  "mean_residual": 2.0,
+  "L1_derivative_at_0": "undefined / subgradient interval [-1, 1]",
+  "L2_derivative_at_0": 0.0
+}

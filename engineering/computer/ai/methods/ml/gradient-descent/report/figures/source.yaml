@@ -1,0 +1,13 @@
+# Source records for local figures in report/figures/.
+
+- file: gradient-descent-convergence.svg
+  source:
+    kind: generated
+    title: "Convergence of full-batch, mini-batch, and single-example SGD"
+    script: "../../src/gradient_descent.py"
+    command: "uv run --directory src python gradient_descent.py"
+    seed: 20261226
+    description: "Training MSE over 25 epochs for a one-feature linear regression model under three batch sizes."
+  generator: "numpy + matplotlib"
+  format: svg
+  license: "Project-local generated figure"

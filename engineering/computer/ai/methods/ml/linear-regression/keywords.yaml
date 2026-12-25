@@ -1,0 +1,15 @@
+# Queryable metadata for this leaf.
+title: "Linear Regression: From a Straight Line to Gradient Descent"
+topic: "Machine Learning"
+object: "Linear regression"
+report: "report/linear-regression-report.typ"
+keywords:
+  - "linear regression"
+  - "supervised learning"
+  - "hypothesis space"
+  - "mean squared error"
+  - "L2 loss"
+  - "normal equation"
+  - "gradient descent"
+  - "mini-batch SGD"
+  - "model parameters"
