@@ -104,9 +104,9 @@ this PR does and why.>
 
 ## Testing
 
-- [x] Code runs without errors
-- [ ] Files in `src` directory can run successfully
-- [ ] Run `nix .#clean` and `nix .#handbook` successfully at local environment
+- [x] Typst article compiles without errors
+- [ ] Code in `src/` runs successfully
+- [ ] Reports in `report/` compile as expected
 
 ## Checklist
 

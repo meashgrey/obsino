@@ -1,190 +1,59 @@
-# AGENT.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code
-in this repository.
+Guidance for agents working in the Obsino repository.
 
-## Project Overview
+## Project overview
 
-Obsino is a digital knowledge tree — a structured personal knowledge base organized
-by academic discipline. Knowledge is authored in **CUE** files with Typst markup
-and compiled into PDF handbooks.
+Obsino is a digital knowledge tree organized by academic discipline. Knowledge
+is authored as standalone **inquiry-based learning articles in Typst**, not as
+CUE modules.
 
-### Top-Level Domains
+Top-level domain branches remain:
 
 - `formal-science/` — mathematics, computer science, cryptography, algorithms
 - `natural-science/` — physics, biology, chemistry
 - `healthcare/` — pharmacy, pharmaceutics, pharmacokinetics
-- `engineering/` — computer engineering (AI, architecture, security, software
-  verifications)
+- `engineering/` — computer engineering, AI, security, software verification
 
-### CUE Modules
+The first migrated branch is organic chemistry at
+`natural-science/chemistry/organic/`. It currently has no object leaf nodes;
+the reusable leaf skeleton lives in `.templates/`.
 
-Each subject directory is a CUE module with a `cue.mod/module.cue` defining a
-dotted module path. Active modules:
+## Leaf-node layout
 
-| Module path                                         | Directory                                            |
-| --------------------------------------------------- | ---------------------------------------------------- |
-| `natural-science.biology.biochemistry`              | `natural-science/biology/biochemistry/`              |
-| `natural-science.biology.molecular-biology`         | `natural-science/biology/molecular-biology/`         |
-| `natural-science.physics.classical-mechanics`       | `natural-science/physics/classical-mechanics/`       |
-| `healthcare.pharmacy.pharmaceutics`                 | `healthcare/pharmacy/pharmaceutics/`                 |
-| `engineering.computer.software.verifications.lean4` | `engineering/computer/software/verifications/lean4/` |
-| `engineering.computer.security.web`                 | `engineering/computer/security/web/`                 |
+One topic and one object form one leaf folder:
 
-## Build & Commands
-
-```bash
-# Enter Nix dev shell (provides cue, yq, typst, typstyle)
-nix develop
-
-# Export a single CUE file to PDF
-make single-export FILE=concept/alpha-helix.cue
-
-# Export a specific property from a CUE package to PDF
-make package-export PACKAGE=natural-science.biology.biochemistry TARGET=alpha_helix
-
-# Generate a full handbook PDF from all CUE files in the current module
-make handbook
-
-# Build all handbooks across the repo (outputs to build/)
-nix run .#handbook
-
-# Clean build artifacts
-nix run .#clean
-
-# Clean up generated PDFs in current directory
-make clean
+```text
+<domain>/<field>/<branch>/<object-slug>/
+├── article.typ   # inquiry-based learning article
+├── src/          # source code, models, scripts, data used by the inquiry
+└── report/       # inquiry reports and generated outputs
 ```
 
-Most subject directories with a `Makefile` support `make handbook` to generate
-a module-specific PDF (e.g., `handbook-pharmaceutics.pdf`,
-`handbook-lean4.pdf`).
+- Folder names use **hyphen-case**.
+- Copy `.templates/` as the starting point for a new leaf.
+- `article.typ` follows the inquiry cycle: essential question, prior knowledge,
+  observation, hypothesis, investigation, explanation, evaluation, reflection,
+  and sources.
+- `src/` contains the reproducible code or data; `report/` contains reports.
+- Use Typst directly. Do not add CUE files, Makefiles, GitHub workflows, or the
+  old `.pipeline`/`.scripts`/`.lib` build system.
 
-## Knowledge File Structure
+## Commands
 
-### Medicinal chemistry and figure preferences
+```bash
+nix develop
+typst compile natural-science/chemistry/organic/<object-slug>/article.typ
+typst compile natural-science/chemistry/organic/<object-slug>/report/report.typ
+typstyle -i natural-science/chemistry/organic/<object-slug>/article.typ
+```
 
-- Draw molecular structures in Typst with the `@preview/michem` package and a
-  SMILES string instead of sourcing a separate skeletal-structure image.
-- Typeset chemical formula element symbols upright in math, for example
-  `$"C"_("10")"H"_("17")"N"$`.
-- For structural case studies, prefer publicly accessible, published structural
-  analysis figures that show ligand contacts, nearby residues, and water or
-  hydrogen-bond networks. Cite each figure in its caption and distinguish
-  ligand-bound structures from apo structures and models.
+## Writing conventions
 
-CUE knowledge entries follow this pattern:
-
-- **Content**: Written in Typst markup inside the `content` field
-- **Figures**: Typst figure code in `figure_part` field (embedded via `#""` raw
-  strings)
-- **Cross-references**: Array of related concept paths in the `related` field
-- **Assets**: Images (SVG/PNG/JPG), Typst figure scripts (`.typ`), or Docker /
-  code samples in an `assets/` subdirectory, embedded via `read()`
-
-### Typst Math Typography
-
-- In math mode, wrap upright text in a quoted string, for example
-  `$upright("pK")_a$`.
-- For organic chemistry, prefer licensed external figures registered in `pictures.yaml` in lexicographic label order. Existing MiChem figures remain supported during migration.
-
-### Source Code
-
-Some modules include runnable or verifiable source code in a `src/` directory:
-
-- `verifications/lean4/src/` — Lean 4 source files (`.lean`)
-- `security/web/src/` — Security exploit / lab code (Python, Jinja2 templates)
-- `pharmaceutics/concept/src/` — Python scripts with `pyproject.toml`
-
-## Architecture
-
-### Module Hierarchy
-
-Each subject directory is a CUE module with a `cue.mod/module.cue` defining a
-dotted module path (e.g., `natural-science.biology.biochemistry`). The module path
-is critical: the `Makefile` reads it from `cue.mod/module.cue` for `package-export`
-and `handbook` targets.
-
-### Directory Categories
-
-Within each module, knowledge is organized by category. Not all categories exist
-in every module — use the ones that fit the subject:
-
-| Category      | Purpose                            | Examples                                               |
-| ------------- | ---------------------------------- | ------------------------------------------------------ |
-| `concept/`    | Fundamental concepts               | alpha-helix, peptide-bond, torque                      |
-| `principle/`  | Experimental principles or methods | gel-electrophoresis                                    |
-| `phenomenon/` | Observed phenomena                 | protein refolding                                      |
-| `specific/`   | Specific case studies              | structure-of-collagen, mass-center-of-semicircle       |
-| `law/`        | Physical or mathematical laws      | conservation-of-momentum-law, impulse-momentum-theorem |
-| `proof/`      | Formal proofs                      | proof-impulse-momentum-theorem                         |
-| `desire/`     | Motivation or "why this matters"   | invariant-tensor                                       |
-
-### Naming Conventions
-
-- File names use **hyphen-case** (e.g., `alpha-helix.cue`)
-- CUE property names use **underscore-case** (e.g., `alpha_helix`)
-- The `Makefile` automatically converts between these via `$(subst -,_,_)`
-- Content property is always accessed as `$(CLASS).content` where CLASS is the
-  underscore-case filename
-
-### Cross-References
-
-The `related` field contains an array of paths like `"concept/secondary-structure"`.
-The `handbook` target renders these as internal PDF links. When adding a new concept,
-link it to related existing concepts.
-
-### Handbooks with `make handbook`
-
-Scans all subdirectories in the module, iterates CUE files in each, exports their
-content, and assembles one comprehensive PDF. Uses `header.typ` from the repo root
-for shared Typst configuration (font settings, custom functions). Some modules
-also ship their own `header.typ` for subject-specific styling.
-
-## CI
-
-Nightly GitHub Action builds all handbooks via `nix run .#handbook` and publishes
-to a `nightly` release as pre-release with `make_latest: true`. Runs on push to
-`master` and on a daily schedule (midnight UTC).
-
-## Picture Storage
-
-Figures are referenced from CUE files as `image("figures://<label>")` and
-resolved through `pictures.yaml`. Picture bytes live in the Cloudflare R2 bucket
-`picbed`. Publish pictures locally. The Nightly build reads R2 using a token
-scoped to Object Read only for `picbed`.
-
-- `.pipeline/r2.sh` — R2 client; S3 API (curl + SigV4) when `R2_ACCESS_KEY_ID`
-  and `R2_SECRET_KEY` are set, otherwise `wrangler r2 object` using the local
-  login.
-- `.pipeline/pictures.sh` — manifest helpers (label → `pictures/<label>.<ext>`,
-  extension detection, image payload validation).
-- `.pipeline/process-content.sh` — resolves refs in this order: local cache,
-  R2, then the upstream URL as a last resort. Non-image responses (HTML error
-  pages) are rejected and never cached.
-- `.scripts/sync-pictures.sh` — local publishing command for labels missing from R2
-  (`make sync-pictures`, `make publish-pictures` to overwrite).
-- `.scripts/check-pictures.sh` — verifies every label exists in R2, or every
-  source URL with `--upstream`.
-
-Ad-hoc `image("https://...")` links are stored under `remote/<md5>.<ext>`.
-
-## Learning notes workflow
-
-This worktree is also the active workspace for step-by-step organic chemistry
-study notes. At the start of any session that touches
-`natural-science/chemistry/organic/`, read `~/Projects/playground/PROGRESS.md`.
-It records the current chapter, completed entries, the next queue, writing
-conventions, and the session handoff log. That file is intentionally outside
-git, so never stage or commit it. Update it before ending the session.
-
-Load the `organic-notes` skill for the full workflow. The short version is:
-read the progress file, write 1–3 CUE entries, add them to `resource.yaml`, run
-`make format` in the module, run `cue export` and `make package-export`, then
-update the log and commit with the project's emoji commit convention.
-
-CUE payloads are formatted to 80 columns. `make format` (or the
-`nix run .#fmt-content` app) runs `.scripts/format-cue.py` and then
-`.scripts/reflow-cue.py`; `make format-check` verifies both without writing.
-
-
+- Write the article as an inquiry: start from a question or phenomenon, make a
+  hypothesis, investigate evidence, explain, then evaluate and reflect.
+- Use English prose with a Chinese gloss for key terms on first use when useful.
+- Keep element symbols upright in chemistry math, e.g. `$"C"^(delta+)-"X"^(delta-)$`.
+- Prefer concrete checks, calculations, or runnable code to unsupported claims.
+- Keep related code in the same leaf's `src/` and reports in its `report/`.
+- Do not invent citations, data, or figures.
