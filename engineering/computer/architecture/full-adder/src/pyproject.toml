@@ -1,0 +1,8 @@
+[project]
+name = "obsino-full-adder"
+version = "0.1.0"
+description = "Truth-table verification and SchemDraw figures for the 1-bit full adder"
+requires-python = ">=3.12"
+dependencies = [
+  "schemdraw>=0.23",
+]

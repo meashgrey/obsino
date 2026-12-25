@@ -1,0 +1,25 @@
+# Source records for local figures in report/figures/.
+# These figures are generated locally by src/full_adder.py, not taken from
+# external literature. The script and seed fully reproduce each file.
+
+- file: full-adder-wiring.svg
+  source:
+    kind: generated
+    title: "1-bit full adder built from two half adders"
+    script: "../../src/full_adder.py"
+    command: "uv run --directory src python full_adder.py"
+    description: "Block wiring of XOR/AND/OR gates for S = A XOR B XOR Cin and Cout = (A AND B) OR ((A XOR B) AND Cin)."
+  generator: "schemdraw 0.23"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: ripple-carry-4bit.svg
+  source:
+    kind: generated
+    title: "4-bit ripple-carry adder"
+    script: "../../src/full_adder.py"
+    command: "uv run --directory src python full_adder.py"
+    description: "Four full adders chained from carry C0 to C4, producing sum bits S0..S3."
+  generator: "schemdraw 0.23"
+  format: svg
+  license: "Project-local generated figure"
