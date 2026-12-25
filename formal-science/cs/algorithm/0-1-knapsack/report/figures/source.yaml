@@ -1,0 +1,47 @@
+# Source records for local figures in report/figures/.
+# These figures are generated locally by src/knapsack.py, not taken from
+# external literature. The script and seed fully reproduce each file.
+
+- file: K1_dp_table.svg
+  source:
+    kind: generated
+    title: "0/1 knapsack DP table and traceback"
+    script: "../../src/knapsack.py"
+    command: "python3 src/knapsack.py"
+    seed: 20261220
+    description: "Worked example with items (2,3), (3,4), (4,5), (5,8), capacity 8; optimal value 12; traceback highlighted."
+  format: svg
+  license: "Project-local generated figure"
+
+- file: K2_complexity_scaling.svg
+  source:
+    kind: generated
+    title: "Pseudo-polynomial DP versus exponential exact methods"
+    script: "../../src/knapsack.py"
+    command: "python3 src/knapsack.py"
+    seed: 20261220
+    description: "State/operation count scaling for brute force O(2^n), meet-in-the-middle O(n 2^(n/2)), and 1D DP O(nW) at W=1000."
+  format: svg
+  license: "Project-local generated figure"
+
+- file: K3_greedy_ratio.svg
+  source:
+    kind: generated
+    title: "Density-greedy heuristic ratio distribution"
+    script: "../../src/knapsack.py"
+    command: "python3 src/knapsack.py"
+    seed: 20261220
+    description: "Greedy/optimal ratio over 1200 random instances; validation annotation for 1920 exact cross-checks."
+  format: svg
+  license: "Project-local generated figure"
+
+- file: K4_state_structure.svg
+  source:
+    kind: generated
+    title: "Weight distribution and DP state structure"
+    script: "../../src/knapsack.py"
+    command: "python3 src/knapsack.py"
+    seed: 20261220
+    description: "Reachable subset sums and fraction of DP cells strictly improved by taking an item for four weight distributions."
+  format: svg
+  license: "Project-local generated figure"
