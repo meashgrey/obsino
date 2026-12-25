@@ -1,0 +1,38 @@
+# Source records for local figures in report/figures/.
+# Every image used in the report must have an entry here and a caption citation.
+
+- file: deandrade2024-title.png
+  source:
+    authors: ["Karine Nascimento de Andrade", "Bárbara Pereira Peixoto", "José Walkimar de Mesquita Carneiro", "Rodolfo Goetze Fiorot"]
+    title: "Exploring borderline SN1-SN2 mechanisms: the role of explicit solvation protocols in the DFT investigation of isopropyl chloride"
+    journal: "RSC Advances"
+    year: 2024
+    volume: "14"
+    issue: "7"
+    pages: "4692-4701"
+    figure: "page 4692, title, authors, and abstract header"
+    doi: "10.1039/d4ra00066h"
+    url: "https://doi.org/10.1039/d4ra00066h"
+    license: "CC BY-NC 3.0"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/deandrade2024.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (PubMed Central)"
+  crop: "Page image rendered at 200 dpi with pdftoppm; title header preserved"
+
+- file: deandrade2024-figure8-oferrall-jencks.png
+  source:
+    authors: ["Karine Nascimento de Andrade", "Bárbara Pereira Peixoto", "José Walkimar de Mesquita Carneiro", "Rodolfo Goetze Fiorot"]
+    title: "Exploring borderline SN1-SN2 mechanisms: the role of explicit solvation protocols in the DFT investigation of isopropyl chloride"
+    journal: "RSC Advances"
+    year: 2024
+    volume: "14"
+    issue: "7"
+    pages: "4692-4701"
+    figure: "Figure 8, page 4698"
+    doi: "10.1039/d4ra00066h"
+    url: "https://doi.org/10.1039/d4ra00066h"
+    license: "CC BY-NC 3.0"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/deandrade2024.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (PubMed Central)"
+  crop: "Page image rendered at 200 dpi with pdftoppm; Figure 8 and caption preserved"
