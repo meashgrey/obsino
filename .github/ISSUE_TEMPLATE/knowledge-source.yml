@@ -66,10 +66,10 @@ body:
     id: placement_notes
     attributes:
       label: Placement Notes
-      description: Candidate Obsino modules, categories, or related concepts.
+      description: Candidate domain branch, leaf folder (one topic/object), and related objects.
       placeholder: |
-        - Module:
-        - Category:
-        - Related concepts:
+        - Branch:
+        - Leaf folder:
+        - Related objects:
     validations:
       required: false

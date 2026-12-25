@@ -1,0 +1,90 @@
+# Source records for local figures in report/figures/.
+# Every image used in the report must have an entry here and a caption citation.
+
+- file: walden1896-p133-title.png
+  source:
+    authors: ["Paul Walden"]
+    title: "Ueber die gegenseitige Umwandlung optischer Antipoden"
+    journal: "Berichte der deutschen chemischen Gesellschaft"
+    year: 1896
+    volume: "29"
+    issue: "1"
+    pages: "133-138"
+    figure: "page 133, title and opening paragraph"
+    doi: "10.1002/cber.18960290127"
+    url: "https://doi.org/10.1002/cber.18960290127"
+    license: "Original 1896 publication; local study excerpt"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/walden1896.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (Unpaywall)"
+  crop: "Original page rendered at 200 dpi with pdftoppm; no content altered"
+
+- file: walden1896-p138-walden-cycle.png
+  source:
+    authors: ["Paul Walden"]
+    title: "Ueber die gegenseitige Umwandlung optischer Antipoden"
+    journal: "Berichte der deutschen chemischen Gesellschaft"
+    year: 1896
+    volume: "29"
+    issue: "1"
+    pages: "133-138"
+    figure: "page 138, concluding description of the Walden cycle"
+    doi: "10.1002/cber.18960290127"
+    url: "https://doi.org/10.1002/cber.18960290127"
+    license: "Original 1896 publication; local study excerpt"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/walden1896.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (Unpaywall)"
+  crop: "Original page rendered at 200 dpi with pdftoppm; no content altered"
+
+- file: hamlin2018-scheme1-general-sn2.png
+  source:
+    authors: ["Trevor A. Hamlin", "Marcel Swart", "F. Matthias Bickelhaupt"]
+    title: "Nucleophilic Substitution (SN2): Dependence on Nucleophile, Leaving Group, Central Atom, Substituents, and Solvent"
+    journal: "ChemPhysChem"
+    year: 2018
+    volume: "19"
+    pages: "1315-1330"
+    figure: "Scheme 1, page 1316"
+    doi: "10.1002/cphc.201701363"
+    url: "https://doi.org/10.1002/cphc.201701363"
+    license: "CC BY-NC"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/hamlin2018.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (PubMed Central)"
+  crop: "Page image rendered at 200 dpi with pdftoppm; Scheme 1 and caption preserved"
+
+- file: hamlin2018-scheme2-energy-profile.png
+  source:
+    authors: ["Trevor A. Hamlin", "Marcel Swart", "F. Matthias Bickelhaupt"]
+    title: "Nucleophilic Substitution (SN2): Dependence on Nucleophile, Leaving Group, Central Atom, Substituents, and Solvent"
+    journal: "ChemPhysChem"
+    year: 2018
+    volume: "19"
+    pages: "1315-1330"
+    figure: "Scheme 2, page 1316"
+    doi: "10.1002/cphc.201701363"
+    url: "https://doi.org/10.1002/cphc.201701363"
+    license: "CC BY-NC"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/hamlin2018.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (PubMed Central)"
+  crop: "Page image rendered at 200 dpi with pdftoppm; Scheme 2 and caption preserved"
+
+- file: wester2021-figure1-double-well.png
+  source:
+    authors: ["Roland Wester"]
+    title: "Fifty years of nucleophilic substitution in the gas phase"
+    journal: "Mass Spectrometry Reviews"
+    year: 2022
+    volume: "41"
+    pages: "627-644"
+    figure: "Figure 1, page 629"
+    doi: "10.1002/mas.21705"
+    url: "https://doi.org/10.1002/mas.21705"
+    license: "CC BY-NC-ND"
+  local_pdf: "/home/ashgrey/.ferref/pdfs/wester2021.pdf"
+  retrieved: "2026-12-25"
+  retrieved_via: "ferref fetch --email ashgrey.huaier@gmail.com (PubMed Central)"
+  crop: "Page image rendered at 200 dpi with pdftoppm; Figure 1 and caption preserved"
+  note: "Local private study excerpt only; do not redistribute modified copies"

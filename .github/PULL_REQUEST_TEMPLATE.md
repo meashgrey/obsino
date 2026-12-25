@@ -6,7 +6,7 @@
 
 <!-- Mark the relevant option with an `x` -->
 
-- [ ] `feat` - New feature or implementation (e.g., new concepts, principles, specifics)
+- [ ] `feat` - New inquiry article, object leaf, or implementation
 - [ ] `fix` - Bug fix or correction
 - [ ] `docs` - Documentation only changes
 - [ ] `style` - Code style changes (formatting, indentation)
@@ -14,22 +14,17 @@
 - [ ] `test` - Adding or updating tests
 - [ ] `chore` - Build process, tooling, or dependency updates
 
-## Course/Directories Affected
+## Branches Affected
 
-<!-- Which course or directory does this PR affect? -->
+<!-- Which domain branch does this PR affect? -->
 
 - [ ] formal-science
-  - [ ] math
-  - [ ] cs
-    - [ ] algorithm
 - [ ] natural-science
   - [ ] biology
-    - [ ] biochemistry
-    - [ ] molecular-biology
   - [ ] chemistry
+  - [ ] physics
 - [ ] healthcare
-  - [ ] pharmacy
-    - [ ] pharmaceutics
+- [ ] engineering
 
 ## Files Changed
 
@@ -37,17 +32,16 @@
 
 ```bash
 # Example:
-- healthcare/pharmacy/pharmaceutics/concept/**.cue
-- healthcare/pharmacy/pharmaceutics/principle/**.cue
+- natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
+- natural-science/chemistry/organic/<object-slug>/src/...
 ```
 
 ## Testing
 
-<!-- Describe how you tested your changes -->
-
-- [ ] Code runs without errors
-- [ ] Files in `src` directory can run successfully
-- [ ] Run `nix .#clean` and `nix .#handbook` successfully at local environment
+- [ ] Typst report compiles without errors
+- [ ] Code in `src/` runs successfully
+- [ ] Figures and source records in `report/figures/` are complete
+- [ ] `typstyle` formatting checked
 
 ## Screenshots (if applicable)
 
@@ -55,7 +49,7 @@
 
 ## Checklist
 
-- [ ] My code follows the project's style guidelines (see `.editorconfig`, `.prettierrc`)
+- [ ] My code follows the project's style guidelines (see `.editorconfig`)
 - [ ] I have performed a self-review of my code
 - [ ] I have commented my code where necessary
 - [ ] I have updated the documentation (if applicable)
