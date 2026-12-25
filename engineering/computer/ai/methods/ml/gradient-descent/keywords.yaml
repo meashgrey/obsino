@@ -1,0 +1,15 @@
+# Queryable metadata for this leaf.
+title: "Gradient Descent: Full Batch, SGD, and Mini-Batch"
+topic: "Machine Learning"
+object: "Gradient descent optimization"
+report: "report/gradient-descent-report.typ"
+keywords:
+  - "gradient descent"
+  - "stochastic gradient descent"
+  - "SGD"
+  - "mini-batch"
+  - "learning rate"
+  - "batch size"
+  - "hyperparameter"
+  - "optimization"
+  - "convergence"

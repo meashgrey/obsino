@@ -1,0 +1,26 @@
+{
+  "full batch (B=256)": {
+    "batch_size": 256,
+    "epochs": 25,
+    "learning_rate": 0.08,
+    "final_loss": 0.10859561055924769,
+    "bias": -0.3499166876723293,
+    "slope": 1.4647903621203069
+  },
+  "mini-batch (B=32)": {
+    "batch_size": 32,
+    "epochs": 25,
+    "learning_rate": 0.08,
+    "final_loss": 0.1085468879421595,
+    "bias": -0.35316489035172066,
+    "slope": 1.4668303799110611
+  },
+  "SGD (B=1)": {
+    "batch_size": 1,
+    "epochs": 25,
+    "learning_rate": 0.02,
+    "final_loss": 0.11526477643125853,
+    "bias": -0.41613265827972395,
+    "slope": 1.5201138762461035
+  }
+}

@@ -1,0 +1,9 @@
+[project]
+name = "obsino-gradient-descent"
+version = "0.1.0"
+description = "Full-batch, mini-batch, and SGD comparison for Obsino"
+requires-python = ">=3.12"
+dependencies = [
+  "matplotlib>=3.9",
+  "numpy>=1.26",
+]

@@ -1,0 +1,13 @@
+# Source records for local figures in report/figures/.
+
+- file: polynomial-capacity.svg
+  source:
+    kind: generated
+    title: "Polynomial fits showing underfitting, a balanced fit, and overfitting"
+    script: "../../src/polynomial_capacity.py"
+    command: "uv run --directory src python polynomial_capacity.py"
+    seed: 20261226
+    description: "Fourteen noisy training points fitted by degree 1, 3, and 15 polynomials compared with the true function."
+  generator: "numpy + matplotlib"
+  format: svg
+  license: "Project-local generated figure"

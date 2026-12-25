@@ -1,0 +1,13 @@
+# Source records for local figures in report/figures/.
+
+- file: linear-regression-fit.svg
+  source:
+    kind: generated
+    title: "Linear regression fitted by the normal equation and mini-batch SGD"
+    script: "../../src/linear_regression.py"
+    command: "uv run --directory src python linear_regression.py"
+    seed: 20261226
+    description: "Synthetic one-feature dataset; comparison of the closed-form normal equation solution with mini-batch stochastic gradient descent."
+  generator: "numpy + matplotlib"
+  format: svg
+  license: "Project-local generated figure"
