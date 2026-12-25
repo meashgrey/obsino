@@ -1,0 +1,152 @@
+# Source records for local FNV-1a figures in report/figures/fnv1a/.
+# All figures are generated locally by src/viz/ experiments, not taken from external literature.
+
+- file: "fnv1a/A1_ablation_heatmaps.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/A1_operation_summary.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/A2_algebraic_degree.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/A2_linearity.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/A3_last_byte_weakness.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/A3_multiply_diffusion.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/B1_odd_multiplier.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/B2_multiplier_avalanche_by_length.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/B2_multiplier_cost_vs_diffusion.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/B3_prime_vs_composite.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/B4_offset_basis.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/C1_low_bit_structure.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/C2_birthday_collision.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/C2_bucket_strategies.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
+
+- file: "fnv1a/C3_avalanche_vs_length.svg"
+  source:
+    kind: generated
+    script: "../../src/viz/experiments/"
+    command: "uv run --directory src python -m viz.run_experiments"
+    description: "FNV-1a statistical experiment figure"
+  generator: "numpy + matplotlib (src/viz/style.py, white canvas)"
+  format: svg
+  license: "Project-local generated figure"
