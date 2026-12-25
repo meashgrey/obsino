@@ -83,7 +83,7 @@ PR body contains backticks and other shell-sensitive characters that break hered
 ```markdown
 ## Summary
 
-<Concise summary derived from commit messages — 1-3 sentences about what
+<Concise summary derived from commit messages - 1-3 sentences about what
 this PR does and why.>
 
 ## Type of Change
@@ -104,9 +104,9 @@ this PR does and why.>
 
 ## Testing
 
-- [x] Code runs without errors
-- [ ] Files in `src` directory can run successfully
-- [ ] Run `nix .#clean` and `nix .#handbook` successfully at local environment
+- [x] Typst article compiles without errors
+- [ ] Code in `src/` runs successfully
+- [ ] Reports in `report/` compile as expected
 
 ## Checklist
 
