@@ -1,0 +1,18 @@
+# Queryable metadata for this leaf.
+title: "Server-Side Template Injection in Flask/Jinja2: From {{7*7}} to Remote Code Execution"
+topic: "Web Security"
+object: "Flask/Jinja2 SSTI to RCE"
+report: "report/flask-ssti-report.typ"
+keywords:
+  - "SSTI"
+  - "Server-Side Template Injection"
+  - "Flask"
+  - "Jinja2"
+  - "template injection"
+  - "render_template_string"
+  - "remote code execution"
+  - "Python object hierarchy"
+  - "subclasses"
+  - "sandbox escape"
+  - "input validation"
+  - "Docker"
