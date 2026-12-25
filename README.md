@@ -48,8 +48,8 @@ Each **topic** and **object** lives as one leaf folder with one report:
 - The root `.templates/` folder contains the leaf skeleton and report template.
 
 Organic chemistry is the first migrated branch:
-`natural-science/chemistry/organic/`. Its first object leaf is
-`sn2-reaction/`, with report
+`natural-science/chemistry/organic/`. Current object leaves include `sn1-reaction/` and
+`sn2-reaction/`, with reports `report/sn1-reaction-report.typ` and
 `report/sn2-reaction-report.typ`.
 
 ## ❄️ Build
