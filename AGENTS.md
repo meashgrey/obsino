@@ -14,6 +14,7 @@ Top-level domain branches remain:
 - `natural-science/` - physics, biology, chemistry
 - `healthcare/` - pharmacy, pharmaceutics, pharmacokinetics
 - `engineering/` - computer engineering, AI, security, software verification
+- `language/` - natural languages, grammar, vocabulary, writing systems
 
 The first migrated branch is organic chemistry at
 `natural-science/chemistry/organic/`. The reusable leaf skeleton lives in

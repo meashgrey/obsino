@@ -24,6 +24,7 @@ Domain branches remain separate:
 | `natural-science/` | physics, biology, chemistry                                  |
 | `healthcare/`     | pharmacy, pharmaceutics, pharmaceutical analysis             |
 | `engineering/`    | computer engineering, AI, security, software verification     |
+| `language/`       | natural languages, grammar, vocabulary, writing systems       |
 
 ## 🌱 Leaf-node structure
 
