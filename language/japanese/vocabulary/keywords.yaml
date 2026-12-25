@@ -1,0 +1,16 @@
+# Queryable metadata for this leaf.
+title: "Japanese Vocabulary Tables"
+topic: "Japanese Language"
+object: "Vocabulary index"
+report: "report/vocabulary-report.typ"
+keywords:
+  - "Japanese vocabulary"
+  - "katakana"
+  - "family terms"
+  - "numbers"
+  - "counters"
+  - "verbs"
+  - "adjectives"
+  - "nouns"
+  - "adverbs"
+  - "manual YAML editing"
