@@ -42,6 +42,7 @@ One topic and one object belong in each leaf, with one report only:
 
 ```text
 <domain>/<field>/<branch>/<object-slug>/
+├── keywords.yaml
 ├── src/
 └── report/
     ├── <object-slug>-report.typ
@@ -65,6 +66,8 @@ Unless explicitly asked to create files, stop after reporting:
 Copy the repository-level `.templates/` folder to the new leaf folder:
 
 - rename `report/report.typ` to `report/<object-slug>-report.typ`;
+- fill `keywords.yaml` with `title`, `topic`, `object`, `report`, and queryable
+  `keywords`;
 - fill every section of the report template with substantive content;
 - put reproducible code, models, scripts, or data in `src/`;
 - store figures in `report/figures/` and record each image's source, DOI,

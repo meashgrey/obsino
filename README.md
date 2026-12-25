@@ -31,6 +31,7 @@ Each **topic** and **object** lives as one leaf folder with one report:
 
 ```text
 <domain>/<field>/<branch>/<object-slug>/
+├── keywords.yaml                      # queryable title/topic/object/keywords
 ├── src/                               # source code, models, scripts, data
 └── report/                            # one report and its figures
     ├── <object-slug>-report.typ       # the single report, named after the object
@@ -42,6 +43,9 @@ Each **topic** and **object** lives as one leaf folder with one report:
 - `<object-slug>-report.typ` is the single standalone Typst report, organized
   by essential question, background and hypothesis, investigation and evidence,
   discussion, conclusion, and references.
+- `keywords.yaml` holds queryable leaf metadata (`title`, `topic`, `object`,
+  `report`, and `keywords`); the report template reads it and renders the keyword
+  block.
 - `src/` holds repository-local code or data used in the report.
 - `report/figures/` holds local figures; `source.yaml` records each image's
   source, DOI, license, and local PDF path.
@@ -56,7 +60,7 @@ Organic chemistry is the first migrated branch:
 
 ```bash
 nix develop
-typst compile natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
+typst compile --root . natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
 ```
 
 Format a Typst source file:
@@ -69,10 +73,12 @@ typstyle -i natural-science/chemistry/organic/<object-slug>/report/<object-slug>
 
 1. Copy `.templates/` into a new leaf folder under the relevant domain branch.
 2. Rename `report/report.typ` to `report/<object-slug>-report.typ`.
-3. Replace the prompts with a completed inquiry report.
-4. Put code and data in `src/`, figures in `report/figures/`, and record every
+3. Fill `keywords.yaml` with the leaf title, topic, object, report path, and
+   queryable keywords.
+4. Replace the prompts with a completed inquiry report.
+5. Put code and data in `src/`, figures in `report/figures/`, and record every
    figure source in `report/figures/source.yaml`.
-5. Compile and format with the commands above.
+6. Compile and format with the commands above.
 
 #### 📝 License
 

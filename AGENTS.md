@@ -25,6 +25,7 @@ One topic and one object form one leaf folder containing one report:
 
 ```text
 <domain>/<field>/<branch>/<object-slug>/
+├── keywords.yaml                      # queryable title/topic/object/keywords
 ├── src/                               # source code, models, scripts, data
 └── report/                            # one report and its figures
     ├── <object-slug>-report.typ       # the single report, named after the object
@@ -39,6 +40,9 @@ One topic and one object form one leaf folder containing one report:
 - `report/<object-slug>-report.typ` uses the inquiry structure: essential
   question, background and hypothesis, investigation and evidence, discussion,
   conclusion, and references.
+- `keywords.yaml` contains queryable metadata: `title`, `topic`, `object`,
+  `report`, and a `keywords` list for searching what each report covers. The
+  report template reads this file and renders the keyword block.
 - `src/` contains reproducible code or data; `report/figures/` contains local
   figures. Every figure must have an entry in `report/figures/source.yaml` and
   a caption citation with source, DOI, and license.
@@ -49,7 +53,7 @@ One topic and one object form one leaf folder containing one report:
 
 ```bash
 nix develop
-typst compile natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
+typst compile --root . natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
 typstyle -i natural-science/chemistry/organic/<object-slug>/report/<object-slug>-report.typ
 ```
 

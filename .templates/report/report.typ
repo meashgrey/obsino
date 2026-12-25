@@ -1,9 +1,12 @@
 // Obsino inquiry report template.
 // Store the single report for a leaf in its `report/` folder and name the file
 // `<object-slug>-report.typ` (for example `sn2-reaction-report.typ`).
-// Supporting code and data live in the leaf's `src/` folder.
+// Supporting code and data live in the leaf's `src/` folder; queryable
+// metadata and keywords live in the leaf's `keywords.yaml`.
 
-#set document(title: "Inquiry report")
+#let meta = yaml("../keywords.yaml")
+
+#set document(title: meta.title)
 #set text(
   font: ("Libertinus Serif", "Noto Serif CJK SC"),
   lang: "en",
@@ -21,9 +24,20 @@
 #show figure: it => block(width: 100%, align(center, it))
 
 #align(center)[
-  #text(size: 1.5em, weight: "bold")[Report title]
+  #text(size: 1.5em, weight: "bold")[#meta.title]
   #v(0.2em)
-  #text(fill: gray)[Object: ... · Topic: ...]
+  #text(fill: gray)[Object: #meta.object · Topic: #meta.topic]
+]
+
+#v(0.4em)
+
+#block(
+  width: 100%,
+  fill: luma(246),
+  inset: (x: 10pt, y: 6pt),
+  radius: 2pt,
+)[
+  *Keywords:* #meta.keywords.join("; ")
 ]
 
 = Essential question
