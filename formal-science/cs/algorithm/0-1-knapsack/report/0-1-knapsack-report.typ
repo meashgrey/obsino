@@ -167,8 +167,8 @@ This report answers four questions:
   $
     F[i, w] =
       cases(
-        F[i - 1, w], & w < w_i,
-        max(F[i - 1, w], F[i - 1, w - w_i] + v_i), & w >= w_i.
+        F[i - 1, w] space.en & w < w_i,
+        max(F[i - 1, w], F[i - 1, w - w_i] + v_i) space.en & w >= w_i.
       )
   $
   The answer is $F[n, W]$.
@@ -202,8 +202,6 @@ This report answers four questions:
   set $i <- i - 1$ while keeping $w$. Stop at $i = 0$. The resulting subset
   achieves value $F[n, W]$ and weight at most $W$.
 ]
-
-*Correctness.*
 
 #prop[Optimality of the DP recurrence][
   For every $i in {0, ..., n}$ and every $w in {0, ..., W}$, $F[i, w]$ equals
@@ -303,6 +301,46 @@ The crossing points are informative:
   Time and space are $O(2^(n/2))$ after sorting (often written as
   $O(n 2^(n/2))$ with the usual sorting factor).
 ]
+
+#block(width: 100%, breakable: false)[
+  #pseudocode-list(
+    stroke: 0.5pt + luma(180),
+    line-numbering: "1",
+    line-gap: 0.55em,
+    title: [*Algorithm 3.* Meet-in-the-middle exact 0/1 knapsack],
+  )[
+    + *input* items $(w_1, v_1), ..., (w_n, v_n)$ and capacity $W$
+    + split the item indices into $L$ (first $floor(n\/2)$ items) and $R$ (remaining items)
+    + $P_R <-$ enumerate all subset pairs $(w, v)$ from $R$ with $w <= W$
+    + sort $P_R$ by weight in ascending order
+    + $F <- ()$ #h(0.4em) and #h(0.4em) $op("best"_v) <- -1$
+    + *for* each $(w, v) in P_R$ *do*
+      + *if* $v > op("best"_v)$ *then*
+        + append $(w, v)$ to the Pareto frontier $F$
+        + $op("best"_v) <- v$
+      + *end*
+    + *end*
+    + $op("best") <- 0$
+    + $P_L <-$ enumerate all subset pairs $(w, v)$ from $L$ with $w <= W$
+    + *for* each $(w_L, v_L) in P_L$ *do*
+      + $op("rem") <- W - w_L$
+      + binary-search $F$ for the largest weight index $j$ with $F[j].w <= op("rem")$
+      + *if* such a $j$ exists *then*
+        + $op("best") <- max(op("best"), v_L + F[j].v)$
+      + *end*
+    + *end*
+    + *return* $op("best")$
+  ]
+]
+
+Subset enumeration can use recursion or bit masks: extend a prefix with the
+next item only when the resulting weight is at most $W$. On the right half,
+sorting by weight and keeping only pairs with a strictly larger value leaves the
+Pareto frontier; its weights are increasing and its values are strictly
+increasing. Each binary search then takes $O(log 2^(n\/2)) = O(n)$ time. The
+memory and time bounds include the $2^(n\/2)$ subset enumeration; sorting and
+the left-half scans give the $O(n 2^(n\/2))$ bound with the usual sorting and
+search factors.
 
 #fig(
   "figures/K1_dp_table.svg",
