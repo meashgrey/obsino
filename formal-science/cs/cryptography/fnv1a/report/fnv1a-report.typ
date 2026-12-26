@@ -18,6 +18,7 @@
 #set table(inset: 4pt, stroke: 0.4pt + luma(190))
 
 #let blue = rgb("#1f6fb2")
+#let green = rgb("#2e8b57")
 #let callout(body) = block(
   width: 100%,
   fill: luma(246),
@@ -26,6 +27,24 @@
   stroke: (left: 1.8pt + blue),
   body,
 )
+#let defn(title, body) = block(
+  width: 100%,
+  fill: luma(246),
+  inset: (x: 11pt, y: 8pt),
+  radius: 2pt,
+  stroke: (left: 1.8pt + blue),
+)[
+  *Definition (#title).* #body
+]
+#let prop(title, body) = block(
+  width: 100%,
+  fill: luma(248),
+  inset: (x: 11pt, y: 8pt),
+  radius: 2pt,
+  stroke: (left: 1.8pt + green),
+)[
+  *Proposition (#title).* #body
+]
 
 #align(center)[
   #text(size: 1.5em, weight: "bold")[#meta.title]
@@ -82,6 +101,270 @@ This report asks three questions:
   $op("FNV-1a")("abc") = op("0xe71fa2190541574b")$. Run
   `uv run --directory src python -m viz.run_experiments` from the leaf root to
   regenerate every figure and JSON file.
+]
+
+= Algebraic and statistical preliminaries
+
+== The recurrence family and its two algebras
+
+#defn[FNV-1a over 64-bit words][
+  Let $R_n = ZZ \/ 2^n ZZ$ and let $m = (b_1, ..., b_L) in {0, ..., 255}^L$ be
+  a byte string. For a seed $c in R_64$ and multiplier $p in R_64$, define
+  $h_0 = c$ and, for $i = 1, ..., L$,
+  $
+    h_i = p dot (h_(i-1) op("XOR") b_i) mod 2^64,
+  $
+  where $op("XOR")$ is bitwise exclusive-OR on 64-bit words and $b_i$ is
+  embedded as an unsigned 64-bit word. FNV-1a uses the standard constants
+  $c = op("0xcbf29ce484222325")$ and $p = op("0x100000001b3")$.
+]
+
+#defn[Ablation recurrence family][
+  With common initial state $h_0 = c$, the compared recurrences are:
+  $
+    h_i^("xor") &= h_(i-1) op("XOR") b_i, \
+    h_i^("add") &= (h_(i-1) + b_i) mod 2^64, \
+    h_i^("madd") &= (p h_(i-1) + b_i) mod 2^64, \
+    h_i^("fnv1") &= (p h_(i-1)) op("XOR") b_i, \
+    h_i^("fnv1a") &= p (h_(i-1) op("XOR") b_i) mod 2^64, \
+    h_i^("fnv1a-p33") &= 33 (h_(i-1) op("XOR") b_i) mod 2^64.
+  $
+]
+
+The ring $R_64$ is a finite local ring with non-invertible elements exactly
+those divisible by 2. XOR is addition in the vector space
+$FF_2^64 = (ZZ / 2 ZZ)^64$. The two structures interact through carries: this
+is the source of both FNV-1a's diffusion and its structural weaknesses.
+
+== Sampling estimators
+
+#defn[Avalanche matrix estimator][
+  Fix input length $L$ bytes, hence $N = 8L$ input bits. Let $M$ be uniform over
+  ${0, 1}^(8L)$. For output bit $j$ and input bit $k in {0, ..., N - 1}$, define
+  the conditional flip probability
+  $
+    A_(j, k) = op("Pr")_M [(H(M op("XOR") e_k) op("XOR") H(M))_j = 1],
+  $
+  where $e_k$ has only bit $k$ set. The $64 times N$ matrix
+  $A = (A_(j, k))$ is the avalanche matrix. For an ideal random function,
+  $A_(j, k) = 1/2$ for every $j, k$, and the overall mean is
+  $
+    overline(A) = 1 / (64 N) sum_(j, k) A_(j, k).
+  $
+  With sample size $S$, the Monte Carlo estimator is
+  $
+    hat(A)_(j, k) = 1/S sum_(s=1)^S bold(1)[(H(M_s op("XOR") e_k) op("XOR") H(M_s))_j = 1].
+  $
+  Each cell is a binomial proportion with standard error at most
+  $1 / (2 sqrt(S))$.
+]
+
+#defn[Order-sensitivity statistic][
+  For independent uniform bytes $a, b in {0, ..., 255}$, condition on $a != b$
+  and set
+  $
+    theta = op("Pr")[H(a, b) = H(b, a) | a != b].
+  $
+  With $T$ distinct-byte trials, $hat(theta) = N_"hits" / T$; for
+  $theta approx 1/2$, its standard error is at most $0.5 / sqrt(T)$.
+]
+
+== Boolean functions over $FF_2$: ANF, Möbius, and Walsh-Hadamard
+
+Let $n = 8L$ and fix output bit $j$. Define the Boolean function
+$f_j : FF_2^n -> FF_2$ by $f_j(x) = H(x)_j$, where the bit vector
+$x = (x_0, ..., x_(n-1))$ encodes the integer
+$m = sum_(i=0)^(n-1) x_i 2^i$. The complete truth table is
+$T_j = (f_j(0), ..., f_j(2^n - 1))$.
+
+#defn[Algebraic normal form and algebraic degree][
+  Every Boolean function $f : FF_2^n -> FF_2$ has a unique representation
+  over $FF_2$ called its algebraic normal form (ANF):
+  $
+    f(x) = op("XOR")_S a_S product_(i in S) x_i, quad a_S in FF_2,
+  $
+  where the empty product is 1. The algebraic degree is
+  $
+    deg(f) = max {|S| : a_S = 1}, quad deg(f) = 0 "for a constant" f.
+  $
+]
+
+The representation is unique because on the Boolean cube $x_i^2 = x_i$, the
+quotient ring
+$
+  FF_2[x_0, ..., x_(n-1)] / (x_0^2 - x_0, ..., x_(n-1)^2 - x_(n-1))
+$
+has dimension $2^n$ with basis the square-free monomials.
+
+#prop[Möbius inversion on the Boolean lattice][
+  For every $f : FF_2^n -> FF_2$, the ANF coefficients satisfy
+  $
+    a_S = op("XOR")_(T subset.eq S) f(1_T),
+  $
+  where $1_T in {0, 1}^n$ is the indicator vector of $T subset.eq {0, ..., n - 1}$.
+]
+
+#callout[
+  *Proof.* Evaluating the ANF at $1_T$ keeps precisely monomials with support
+  $S subset.eq T$, so $f(1_T) = op("XOR")_(R subset.eq T) a_R$. Substituting
+  and exchanging summation gives
+  $
+    op("XOR")_(T subset.eq S) f(1_T)
+      = op("XOR")_(T subset.eq S) op("XOR")_(R subset.eq T) a_R
+      = op("XOR")_(R subset.eq S) a_R dot 2^(|S \\ R|) mod 2.
+  $
+  The multiplicity is odd only when $S = R$ and even otherwise, so every other
+  term cancels in GF(2) and the sum equals $a_S$.
+]
+
+The in-place Möbius transform applies $A["mask"] <- A["mask"] op("XOR") A["mask" op("XOR") 2^i]$
+for every mask with bit $i$ set, for $i = 0, ..., n - 1$. It uses
+$n 2^(n-1)$ XORs and $O(2^n)$ bits of memory. For example, the truth table of
+$f(x_0, x_1) = x_0 op("OR") x_1$ is $(0, 1, 1, 1)$; after the two stages the
+coefficient vector is also $(0, 1, 1, 1)$ in mask order, giving
+$f = x_0 op("XOR") x_1 op("XOR") x_0 x_1$ with degree 2. The AND table
+$(0, 0, 0, 1)$ similarly leaves only $a_(11) = 1$ with degree 2.
+
+#defn[Walsh-Hadamard transform and linearity score][
+  Write $g(x) = (-1)^(f(x)) in {-1, +1}$. For $a in FF_2^n$, the character
+  $chi_a(x) = (-1)^(a dot x)$ defines the Walsh-Hadamard transform
+  $
+    hat(g)(a) = sum_(x in FF_2^n) g(x) chi_a(x)
+      = sum_(x in FF_2^n) (-1)^(f(x) + a dot x).
+  $
+  The linearity score is
+  $
+    lambda(f) = 2^(-n) max_(a in FF_2^n) |hat(g)(a)| in [0, 1],
+  $
+  and the nonlinearity is the Hamming distance to the nearest affine function:
+  $
+    N(f) = min_(a, b) |{x : f(x) != a dot x + b}|
+      = 2^(n-1)(1 - lambda(f)).
+  $
+]
+
+#prop[Spectral basic facts][
+  The transform satisfies:
+  + $lambda(f) = 1$ if and only if $f(x) = a_0 dot x + b$ is affine.
+  + *Parseval:* $sum_(a in FF_2^n) hat(g)(a)^2 = 2^(2n)$, hence
+    $lambda(f) >= 2^(-n/2)$ for every Boolean $f$.
+  + The transform is its own inverse up to the factor $2^n$:
+    $(op("FWHT") compose op("FWHT"))(A) = 2^n A$.
+]
+
+#callout[
+  *Proof.* If $f(x) = a_0 dot x + b$, then
+  $(-1)^(f(x) + a dot x) = (-1)^b (-1)^((a_0 + a) dot x)$. The character sum
+  vanishes unless $a = a_0$, where it is $(-1)^b 2^n$, so $lambda(f) = 1$.
+  Conversely, if a Walsh coefficient has magnitude $2^n$, equality in the
+  triangle inequality forces $(-1)^(f(x)) = plus.minus chi_a(x)$ for every $x$,
+  hence $f$ is affine. Parseval follows by expanding
+  $|hat(g)(a)|^2$ and using $sum_(a in FF_2^n) (-1)^(a dot (x + y)) = 2^n bold(1)[x = y]$
+  and $g(x)^2 = 1$. The inverse identity is the corresponding orthogonality of
+  the rows of the Hadamard matrix
+  $(H_n)_(a, x) = (-1)^(a dot x)$, built recursively as
+  $
+    H_1 = mat(1, 1; 1, -1), quad
+    H_k = mat(H_(k-1), H_(k-1); H_(k-1), -H_(k-1)).
+  $
+]
+
+Applying FWHT costs $n 2^(n-1)$ butterflies, hence $O(n 2^n)$ arithmetic.
+Möbius inversion works over $FF_2$ and exposes monomial interactions; FWHT is
+the Fourier transform on $(FF_2^n, op("XOR"))$ and exposes distance to affine
+functions. Both are exact integer transforms, not approximations.
+
+== Multiplicative algebra modulo $2^64$
+
+#prop[Bijectivity and kernel of multiplication][
+  For $n >= 1$ and $p in ZZ$, the map $T_p : R_n -> R_n$, $T_p(x) = p x mod 2^n$,
+  has kernel size $gcd(p, 2^n) = 2^(min(v_2(p), n))$. Consequently:
+  + $T_p$ is an automorphism of the additive group $R_n$ if and only if $p$ is odd;
+  + if $p$ is even with $t = v_2(p) >= 1$, every reachable output has $2^t$
+    preimages, the image has size $2^(n-t)$, and $x$ and $x + 2^(n-t)$ collide.
+]
+
+#callout[
+  *Proof.* $p x equiv 0 (mod 2^n)$ iff $2^n divides p x$. Write
+  $p = 2^t q$ with $q$ odd; then $2^(n-t)$ divides $x$, giving $2^t$ residues
+  modulo $2^n$. For a linear map between finite groups, the kernel size equals
+  the number of preimages of every image point, so injectivity is equivalent to
+  a trivial kernel, which is equivalent to $t = 0$, i.e. $p$ odd. For odd $p$,
+  Bézout's identity gives $u p + v 2^n = 1$, so $u = p^(-1) mod 2^n$.
+]
+
+For the FNV prime, $gcd(p, 2^64) = 1$ with inverse
+$p^(-1) = 14,886,173,955,864,302,971$ and $p dot p^(-1) mod 2^64 = 1$.
+Oddness, not primality, is the necessary algebraic constraint.
+
+#prop[Low-bit projection depends only on the multiplier residue][
+  For every $k in {1, ..., 8}$, every seed $c$, every message $m$, and every
+  pair $p, q$ with $p equiv q (mod 2^k)$,
+  $
+    H_(c, p)(m) mod 2^k = H_(c, q)(m) mod 2^k.
+  $
+  In particular $p equiv q (mod 2^12)$ gives identical low-10-bit buckets for
+  every message.
+]
+
+#callout[
+  *Proof.* On residues modulo $2^k$ with $k <= 8$, a byte $b_i < 2^8$ affects
+  only bits below $k$, so $(h op("XOR") b_i) mod 2^k = (h mod 2^k) op("XOR") b_i$.
+  Multiplication modulo $2^k$ depends only on the two residues. By induction on
+  $i$, $h_i mod 2^k$ is computed by the same recurrence using only
+  $c mod 2^k$, $p mod 2^k$, and the byte sequence. Equality for $k = 12$
+  implies equality for $k = 10$, hence identical low-10-bit bucket histograms.
+]
+
+#prop[Least-significant-bit parity law][
+  Let $c = h_0$. For every message $m = (b_1, ..., b_L)$,
+  $
+    H_(c, p)(m)_0 = c_0 op("XOR") (b_1)_0 op("XOR") dots.c op("XOR") (b_L)_0,
+  $
+  where $c_0$ and $(b_i)_0$ are least-significant bits.
+]
+
+#callout[
+  *Proof.* Reduction modulo 2 is a ring homomorphism from $ZZ$ to $FF_2$.
+  Since $p$ is odd, $p equiv 1 (mod 2)$, so the recurrence becomes
+  $h_i mod 2 = (h_(i-1) mod 2) op("XOR") (b_i mod 2)$ in $FF_2$. Iterating
+  gives the stated parity formula; higher output bits receive carry
+  contributions from lower bits.
+]
+
+== Collision and bucket statistics
+
+#defn[Birthday collision probability in $m$ buckets][
+  If $n$ keys are hashed independently and uniformly into $m$ buckets, the
+  exact probability of at least one collision is
+  $
+    P_"coll"(n, m) = 1 - product_(i=0)^(n-1) (1 - i/m)
+      = 1 - exp(-(n(n-1))/(2m) + O(n^3/m^2)).
+  $
+  For $n = 64$ and $m = 1024$, $P_"coll"(64, 1024) = 0.86611257...$.
+]
+
+#defn[Chi-square uniformity statistic][
+  Let $O_1, ..., O_m$ be bucket counts after placing $N$ keys into $m$ buckets
+  and $E = N/m$. The Pearson statistic is
+  $
+    chi^2 = sum_(i=1)^m ((O_i - E)^2)/E, quad "df" = m - 1, quad R = chi^2 / "df".
+  $
+  For independent uniform hashing, $chi^2 approx chi^2_(m-1)$ asymptotically,
+  so $E[R] approx 1$. Values $R << 1$ indicate underdispersion (too regular);
+  values $R >> 1$ indicate overdispersion or bucket collapse.
+]
+
+#defn[Finalizer used as a repair control][
+  The SplitMix64 finalizer $F : R_64 -> R_64$ is
+  $
+    z_1 &= (x + op("0x9e3779b97f4a7c15")) mod 2^64, \
+    z_2 &= ((z_1 op("XOR") (z_1 >> 30)) dot op("0xbf58476d1ce4e5b9")) mod 2^64, \
+    z_3 &= ((z_2 op("XOR") (z_2 >> 27)) dot op("0x94d049bb133111eb")) mod 2^64, \
+    F(x) &= z_3 op("XOR") (z_3 >> 31),
+  $
+  where $>>$ is logical right shift. The finalized FNV-1a variant is $F(H(m))$,
+  used as a repair control in A3, C2, and C3.
 ]
 
 = Why XOR and multiply: operation ablation
