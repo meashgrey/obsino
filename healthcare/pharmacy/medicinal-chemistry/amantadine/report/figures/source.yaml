@@ -1,0 +1,19 @@
+# Source records for original literature figures in report/figures/.
+
+- file: amantadine-wt-water-network.jpg
+  source:
+    authors: ["Jessica L. Thomaston", "Nicholas F. Polizzi", "Athina Konstantinidi", "Jun Wang", "Antonios Kolocouris", "William F. DeGrado"]
+    title: "Inhibitors of the M2 Proton Channel Engage and Disrupt Transmembrane Networks of Hydrogen-Bonded Waters"
+    journal: "Journal of the American Chemical Society"
+    year: 2018
+    volume: "140"
+    issue: "45"
+    pages: "15219-15226"
+    figure: "Figure 5, wild-type M2 bound to amantadine (PDB 6BKK) water network"
+    doi: "10.1021/jacs.8b06741"
+    url: "https://doi.org/10.1021/jacs.8b06741"
+    pmc: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6497056/"
+    license: "Local study excerpt from the published article / PMC author manuscript; original copyright ACS"
+  local_source: "/home/ashgrey/Projects/obsino/obsino.medicinal-chemistry/.cache/figures/amantadine-wt-water-network.jpg"
+  retrieved: "from local Obsino medicinal-chemistry figure cache"
+  crop: "Image kept unmodified for local study"
