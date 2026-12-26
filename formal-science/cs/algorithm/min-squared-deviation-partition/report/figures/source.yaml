@@ -1,0 +1,47 @@
+# Source records for local figures in report/figures/.
+# Every figure is generated locally by src/partition_dp.py. The script and seed
+# reproduce each file; no external images or DOIs are used.
+
+- file: P1_worked_partition.svg
+  source:
+    kind: generated
+    title: "Worked example of the minimum squared deviation partition"
+    script: "../../src/partition_dp.py"
+    command: "uv run --directory src python partition_dp.py"
+    seed: 20261227
+    description: "Optimal partition of a = [3, 2, -1, 4, 2], L = 3 on prefix sums [0, 3, 5, 4, 8, 10]; segments [1] | [2] | [3..4] | [5] with costs 0, 1, 0, 1."
+  format: svg
+  license: "Project-local generated figure; no external DOI"
+
+- file: P2_candidate_table.svg
+  source:
+    kind: generated
+    title: "DP transition candidate table for the worked example"
+    script: "../../src/partition_dp.py"
+    command: "uv run --directory src python partition_dp.py"
+    seed: 20261227
+    description: "For each i, all candidates dp[j] + (S[i] - S[j] - L)^2 for j < i; gold cells mark the chosen minimum and list dp[i] with its argmin j."
+  format: svg
+  license: "Project-local generated figure; no external DOI"
+
+- file: P3_lichao_geometry.svg
+  source:
+    kind: generated
+    title: "Line formulation and non-monotone slopes"
+    script: "../../src/partition_dp.py"
+    command: "uv run --directory src python partition_dp.py"
+    seed: 20261227
+    description: "Lines -2 S[j] x + dp[j] + S[j]^2 for the worked example, with query points x = S[i] - L and the minimum value at each query."
+  format: svg
+  license: "Project-local generated figure; no external DOI"
+
+- file: P4_scaling.svg
+  source:
+    kind: generated
+    title: "Scaling of O(n^2) DP and O(n log n) Li Chao DP"
+    script: "../../src/partition_dp.py"
+    command: "uv run --directory src python partition_dp.py"
+    seed: 20261227
+    description: "Left: theoretical transition/count scale n(n+1)/2 versus n ceil(log2 n). Right: measured median single-process Python time at n = 100, 250, 500, 1000, 2000, 3000."
+  format: svg
+  license: "Project-local generated figure; no external DOI"

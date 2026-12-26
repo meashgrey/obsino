@@ -1,0 +1,189 @@
+{
+  "seed": 20261227,
+  "worked_example": {
+    "a": [
+      3,
+      2,
+      -1,
+      4,
+      2
+    ],
+    "L": 3,
+    "prefix_sums": [
+      0,
+      3,
+      5,
+      4,
+      8,
+      10
+    ],
+    "answer": 2,
+    "segments": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "segment_costs": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "candidates": [
+      [
+        0,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        4,
+        1,
+        null,
+        null,
+        null
+      ],
+      [
+        1,
+        4,
+        17,
+        null,
+        null
+      ],
+      [
+        25,
+        4,
+        1,
+        2,
+        null
+      ],
+      [
+        49,
+        16,
+        5,
+        10,
+        2
+      ]
+    ],
+    "line_slopes_intercepts": [
+      [
+        0,
+        0
+      ],
+      [
+        -6,
+        9
+      ],
+      [
+        -10,
+        26
+      ],
+      [
+        -8,
+        17
+      ],
+      [
+        -16,
+        65
+      ],
+      [
+        -20,
+        102
+      ]
+    ]
+  },
+  "validation": {
+    "instances": 1000,
+    "value_mismatches": 0,
+    "reconstruction_mismatches": 0,
+    "different_optimal_partitions_due_to_ties": 15,
+    "n_range": [
+      1,
+      10
+    ],
+    "a_range": [
+      -10,
+      10
+    ],
+    "L_range": [
+      1,
+      15
+    ]
+  },
+  "scaling": [
+    {
+      "n": 100,
+      "quadratic_median_ms": 0.8000459929462522,
+      "lichao_median_ms": 0.7298999989870936,
+      "answer": 492624935364,
+      "naive_transitions": 5050,
+      "lichao_scale": 700
+    },
+    {
+      "n": 250,
+      "quadratic_median_ms": 4.491027008043602,
+      "lichao_median_ms": 2.2499360202345997,
+      "answer": 875879403,
+      "naive_transitions": 31375,
+      "lichao_scale": 2000
+    },
+    {
+      "n": 500,
+      "quadratic_median_ms": 19.460629991954193,
+      "lichao_median_ms": 5.418607994215563,
+      "answer": 536595753,
+      "naive_transitions": 125250,
+      "lichao_scale": 4500
+    },
+    {
+      "n": 1000,
+      "quadratic_median_ms": 76.5465000004042,
+      "lichao_median_ms": 13.870925991795957,
+      "answer": 465680106887,
+      "naive_transitions": 500500,
+      "lichao_scale": 10000
+    },
+    {
+      "n": 2000,
+      "quadratic_median_ms": 287.5391179986764,
+      "lichao_median_ms": 25.96903250378091,
+      "answer": 230991160362,
+      "naive_transitions": 2001000,
+      "lichao_scale": 22000
+    },
+    {
+      "n": 3000,
+      "quadratic_median_ms": 705.3795930114575,
+      "lichao_median_ms": 40.43803401873447,
+      "answer": 548413255,
+      "naive_transitions": 4501500,
+      "lichao_scale": 36000
+    }
+  ],
+  "overflow": {
+    "n": 3000,
+    "max_abs_a": 100000,
+    "L_max": 1048575,
+    "max_abs_prefix_sum": 300000000,
+    "max_abs_segment_sum": 300000000,
+    "max_abs_x": 301048575,
+    "max_single_squared_term": 90630244509530625,
+    "max_upper_bound_total_cost": 93927673591875000,
+    "max_abs_line_expression_bound": 364556818591875000,
+    "signed_64bit_max": 9223372036854775807
+  }
+}
