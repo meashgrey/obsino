@@ -45,3 +45,15 @@
     description: "Reachable subset sums and fraction of DP cells strictly improved by taking an item for four weight distributions."
   format: svg
   license: "Project-local generated figure"
+
+- file: algorithm-3-meet-in-the-middle.svg
+  source:
+    kind: generated
+    title: "Meet-in-the-middle 0/1 knapsack visualization"
+    script: "../../src/visualize_mitm.py"
+    command: "uv run --directory src python visualize_mitm.py"
+    seed: null
+    description: "Worked W=8 example: item split, right-half Pareto frontier, and left-half binary searches in the frontier."
+  generator: "numpy + matplotlib"
+  format: svg
+  license: "Project-local generated figure"

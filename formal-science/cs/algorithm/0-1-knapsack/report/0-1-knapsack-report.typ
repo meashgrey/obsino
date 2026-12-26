@@ -343,6 +343,11 @@ the left-half scans give the $O(n 2^(n\/2))$ bound with the usual sorting and
 search factors.
 
 #fig(
+  "figures/algorithm-3-meet-in-the-middle.svg",
+  [Algorithm 3 visualized on the worked example with items $(2,3), (3,4), (4,5), (5,8)$ and $W = 8$. Left: the items split into $L = {1, 2}$ and $R = {3, 4}$, with all subset pairs. Middle: right-half pairs sorted and reduced to the Pareto frontier $F = {(0,0), (4,5), (5,8)}$; the pair $(9,13)$ exceeds $W$. Right: each left subset searches $F$ for the best partner under its remaining capacity; the best total is 12 from left item 2 and right pair $(5,8)$.],
+)
+
+#fig(
   "figures/K1_dp_table.svg",
   [K1. Worked 0/1 knapsack instance: items $(w, v) = (2,3), (3,4), (4,5), (5,8)$ and $W = 8$. Cells $(i, w)$ show $F[i, w]$; the gold path is the traceback from $(4, 8)$ to $(0, 0)$. Chosen items are 2 and 4 (total weight 8, value 12). Gold arrows mark "take" decisions; dashed grey arrows mark "skip" decisions.],
 )
