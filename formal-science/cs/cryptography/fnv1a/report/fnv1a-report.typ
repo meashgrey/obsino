@@ -59,7 +59,7 @@
 
 #callout[
   *Abstract.* FNV-1a is a widely used non-cryptographic 64-bit hash function
-  defined by $h_0 = c$ and $h_i = p (h_(i-1) op("XOR") b_i) mod 2^64$, with a
+  defined by $h_0 = c$ and $h_i = p (h_(i-1) xor b_i) mod 2^64$, with a
   fixed offset basis $c$ and an odd prime $p$. Ten reproducible experiments
   isolate its statistical and algebraic mechanisms: operation ablation, Boolean
   linearity and algebraic degree, bit diffusion, multiplicative algebra, paired
@@ -77,7 +77,7 @@
 For a byte string $m = (b_1, ..., b_L) in {0, ..., 255}^L$, FNV-1a keeps a
 64-bit state initialized to $c$ and processes each byte with
 
-$ h_0 = c, quad h_i = p dot (h_(i-1) op("XOR") b_i) mod 2^64, quad H(m) = h_L . $
+$ h_0 = c, quad h_i = p dot (h_(i-1) xor b_i) mod 2^64, quad H(m) = h_L . $
 
 The standard 64-bit constants are
 
@@ -112,9 +112,9 @@ This report asks three questions:
   a byte string. For a seed $c in R_64$ and multiplier $p in R_64$, define
   $h_0 = c$ and, for $i = 1, ..., L$,
   $
-    h_i = p dot (h_(i-1) op("XOR") b_i) mod 2^64,
+    h_i = p dot (h_(i-1) xor b_i) mod 2^64,
   $
-  where $op("XOR")$ is bitwise exclusive-OR on 64-bit words and $b_i$ is
+  where $xor$ is bitwise exclusive-OR on 64-bit words and $b_i$ is
   embedded as an unsigned 64-bit word. FNV-1a uses the standard constants
   $c = op("0xcbf29ce484222325")$ and $p = op("0x100000001b3")$.
 ]
@@ -122,12 +122,12 @@ This report asks three questions:
 #defn[Ablation recurrence family][
   With common initial state $h_0 = c$, the compared recurrences are:
   $
-    h_i^("xor") &= h_(i-1) op("XOR") b_i, \
+    h_i^("xor") &= h_(i-1) xor b_i, \
     h_i^("add") &= (h_(i-1) + b_i) mod 2^64, \
     h_i^("madd") &= (p h_(i-1) + b_i) mod 2^64, \
-    h_i^("fnv1") &= (p h_(i-1)) op("XOR") b_i, \
-    h_i^("fnv1a") &= p (h_(i-1) op("XOR") b_i) mod 2^64, \
-    h_i^("fnv1a-p33") &= 33 (h_(i-1) op("XOR") b_i) mod 2^64.
+    h_i^("fnv1") &= (p h_(i-1)) xor b_i, \
+    h_i^("fnv1a") &= p (h_(i-1) xor b_i) mod 2^64, \
+    h_i^("fnv1a-p33") &= 33 (h_(i-1) xor b_i) mod 2^64.
   $
 ]
 
@@ -143,7 +143,7 @@ is the source of both FNV-1a's diffusion and its structural weaknesses.
   ${0, 1}^(8L)$. For output bit $j$ and input bit $k in {0, ..., N - 1}$, define
   the conditional flip probability
   $
-    A_(j, k) = op("Pr")_M [(H(M op("XOR") e_k) op("XOR") H(M))_j = 1],
+    A_(j, k) = op("Pr")_M [(H(M xor e_k) xor H(M))_j = 1],
   $
   where $e_k$ has only bit $k$ set. The $64 times N$ matrix
   $A = (A_(j, k))$ is the avalanche matrix. For an ideal random function,
@@ -153,7 +153,7 @@ is the source of both FNV-1a's diffusion and its structural weaknesses.
   $
   With sample size $S$, the Monte Carlo estimator is
   $
-    hat(A)_(j, k) = 1/S sum_(s=1)^S bold(1)[(H(M_s op("XOR") e_k) op("XOR") H(M_s))_j = 1].
+    hat(A)_(j, k) = 1/S sum_(s=1)^S bold(1)[(H(M_s xor e_k) xor H(M_s))_j = 1].
   $
   Each cell is a binomial proportion with standard error at most
   $1 / (2 sqrt(S))$.
@@ -181,7 +181,7 @@ $T_j = (f_j(0), ..., f_j(2^n - 1))$.
   Every Boolean function $f : FF_2^n -> FF_2$ has a unique representation
   over $FF_2$ called its algebraic normal form (ANF):
   $
-    f(x) = op("XOR")_S a_S product_(i in S) x_i, quad a_S in FF_2,
+    f(x) = xor_S a_S product_(i in S) x_i, quad a_S in FF_2,
   $
   where the empty product is 1. The algebraic degree is
   $
@@ -199,30 +199,30 @@ has dimension $2^n$ with basis the square-free monomials.
 #prop[Möbius inversion on the Boolean lattice][
   For every $f : FF_2^n -> FF_2$, the ANF coefficients satisfy
   $
-    a_S = op("XOR")_(T subset.eq S) f(1_T),
+    a_S = xor_(T subset.eq S) f(1_T),
   $
   where $1_T in {0, 1}^n$ is the indicator vector of $T subset.eq {0, ..., n - 1}$.
 ]
 
 #callout[
   *Proof.* Evaluating the ANF at $1_T$ keeps precisely monomials with support
-  $S subset.eq T$, so $f(1_T) = op("XOR")_(R subset.eq T) a_R$. Substituting
+  $S subset.eq T$, so $f(1_T) = xor_(R subset.eq T) a_R$. Substituting
   and exchanging summation gives
   $
-    op("XOR")_(T subset.eq S) f(1_T)
-      = op("XOR")_(T subset.eq S) op("XOR")_(R subset.eq T) a_R
-      = op("XOR")_(R subset.eq S) a_R dot 2^(|S \\ R|) mod 2.
+    xor_(T subset.eq S) f(1_T)
+      = xor_(T subset.eq S) xor_(R subset.eq T) a_R
+      = xor_(R subset.eq S) a_R dot 2^(|S \\ R|) mod 2.
   $
   The multiplicity is odd only when $S = R$ and even otherwise, so every other
   term cancels in GF(2) and the sum equals $a_S$.
 ]
 
-The in-place Möbius transform applies $A["mask"] <- A["mask"] op("XOR") A["mask" op("XOR") 2^i]$
+The in-place Möbius transform applies $A["mask"] <- A["mask"] xor A["mask" xor 2^i]$
 for every mask with bit $i$ set, for $i = 0, ..., n - 1$. It uses
 $n 2^(n-1)$ XORs and $O(2^n)$ bits of memory. For example, the truth table of
 $f(x_0, x_1) = x_0 op("OR") x_1$ is $(0, 1, 1, 1)$; after the two stages the
 coefficient vector is also $(0, 1, 1, 1)$ in mask order, giving
-$f = x_0 op("XOR") x_1 op("XOR") x_0 x_1$ with degree 2. The AND table
+$f = x_0 xor x_1 xor x_0 x_1$ with degree 2. The AND table
 $(0, 0, 0, 1)$ similarly leaves only $a_(11) = 1$ with degree 2.
 
 #defn[Walsh-Hadamard transform and linearity score][
@@ -271,7 +271,7 @@ $(0, 0, 0, 1)$ similarly leaves only $a_(11) = 1$ with degree 2.
 
 Applying FWHT costs $n 2^(n-1)$ butterflies, hence $O(n 2^n)$ arithmetic.
 Möbius inversion works over $FF_2$ and exposes monomial interactions; FWHT is
-the Fourier transform on $(FF_2^n, op("XOR"))$ and exposes distance to affine
+the Fourier transform on $(FF_2^n, xor)$ and exposes distance to affine
 functions. Both are exact integer transforms, not approximations.
 
 == Multiplicative algebra modulo $2^64$
@@ -309,7 +309,7 @@ Oddness, not primality, is the necessary algebraic constraint.
 
 #callout[
   *Proof.* On residues modulo $2^k$ with $k <= 8$, a byte $b_i < 2^8$ affects
-  only bits below $k$, so $(h op("XOR") b_i) mod 2^k = (h mod 2^k) op("XOR") b_i$.
+  only bits below $k$, so $(h xor b_i) mod 2^k = (h mod 2^k) xor b_i$.
   Multiplication modulo $2^k$ depends only on the two residues. By induction on
   $i$, $h_i mod 2^k$ is computed by the same recurrence using only
   $c mod 2^k$, $p mod 2^k$, and the byte sequence. Equality for $k = 12$
@@ -319,7 +319,7 @@ Oddness, not primality, is the necessary algebraic constraint.
 #prop[Least-significant-bit parity law][
   Let $c = h_0$. For every message $m = (b_1, ..., b_L)$,
   $
-    H_(c, p)(m)_0 = c_0 op("XOR") (b_1)_0 op("XOR") dots.c op("XOR") (b_L)_0,
+    H_(c, p)(m)_0 = c_0 xor (b_1)_0 xor dots.c xor (b_L)_0,
   $
   where $c_0$ and $(b_i)_0$ are least-significant bits.
 ]
@@ -327,7 +327,7 @@ Oddness, not primality, is the necessary algebraic constraint.
 #callout[
   *Proof.* Reduction modulo 2 is a ring homomorphism from $ZZ$ to $FF_2$.
   Since $p$ is odd, $p equiv 1 (mod 2)$, so the recurrence becomes
-  $h_i mod 2 = (h_(i-1) mod 2) op("XOR") (b_i mod 2)$ in $FF_2$. Iterating
+  $h_i mod 2 = (h_(i-1) mod 2) xor (b_i mod 2)$ in $FF_2$. Iterating
   gives the stated parity formula; higher output bits receive carry
   contributions from lower bits.
 ]
@@ -359,9 +359,9 @@ Oddness, not primality, is the necessary algebraic constraint.
   The SplitMix64 finalizer $F : R_64 -> R_64$ is
   $
     z_1 &= (x + op("0x9e3779b97f4a7c15")) mod 2^64, \
-    z_2 &= ((z_1 op("XOR") (z_1 >> 30)) dot op("0xbf58476d1ce4e5b9")) mod 2^64, \
-    z_3 &= ((z_2 op("XOR") (z_2 >> 27)) dot op("0x94d049bb133111eb")) mod 2^64, \
-    F(x) &= z_3 op("XOR") (z_3 >> 31),
+    z_2 &= ((z_1 xor (z_1 >> 30)) dot op("0xbf58476d1ce4e5b9")) mod 2^64, \
+    z_3 &= ((z_2 xor (z_2 >> 27)) dot op("0x94d049bb133111eb")) mod 2^64, \
+    F(x) &= z_3 xor (z_3 >> 31),
   $
   where $>>$ is logical right shift. The finalized FNV-1a variant is $F(H(m))$,
   used as a repair control in A3, C2, and C3.
