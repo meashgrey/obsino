@@ -16,3 +16,4 @@
 **/.cache
 **/.typst
 **/.wrangler
+**/.env
