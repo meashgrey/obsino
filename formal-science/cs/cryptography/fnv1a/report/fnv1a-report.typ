@@ -181,7 +181,7 @@ $T_j = (f_j(0), ..., f_j(2^n - 1))$.
   Every Boolean function $f : FF_2^n -> FF_2$ has a unique representation
   over $FF_2$ called its algebraic normal form (ANF):
   $
-    f(x) = xor_S a_S product_(i in S) x_i, quad a_S in FF_2,
+    f(x) = xor.big_S a_S product_(i in S) x_i, quad a_S in FF_2,
   $
   where the empty product is 1. The algebraic degree is
   $
@@ -199,19 +199,19 @@ has dimension $2^n$ with basis the square-free monomials.
 #prop[Möbius inversion on the Boolean lattice][
   For every $f : FF_2^n -> FF_2$, the ANF coefficients satisfy
   $
-    a_S = xor_(T subset.eq S) f(1_T),
+    a_S = xor.big_(T subset.eq S) f(1_T),
   $
   where $1_T in {0, 1}^n$ is the indicator vector of $T subset.eq {0, ..., n - 1}$.
 ]
 
 #callout[
   *Proof.* Evaluating the ANF at $1_T$ keeps precisely monomials with support
-  $S subset.eq T$, so $f(1_T) = xor_(R subset.eq T) a_R$. Substituting
+  $S subset.eq T$, so $f(1_T) = xor.big_(R subset.eq T) a_R$. Substituting
   and exchanging summation gives
   $
-    xor_(T subset.eq S) f(1_T)
-      = xor_(T subset.eq S) xor_(R subset.eq T) a_R
-      = xor_(R subset.eq S) a_R dot 2^(|S \\ R|) mod 2.
+    xor.big_(T subset.eq S) f(1_T)
+      = xor.big_(T subset.eq S) xor.big_(R subset.eq T) a_R
+      = xor.big_(R subset.eq S) a_R dot 2^(|S \\ R|) mod 2.
   $
   The multiplicity is odd only when $S = R$ and even otherwise, so every other
   term cancels in GF(2) and the sum equals $a_S$.
