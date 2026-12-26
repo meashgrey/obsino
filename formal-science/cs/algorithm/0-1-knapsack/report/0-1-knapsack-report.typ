@@ -398,9 +398,33 @@ regression suite: 1920 exact comparisons, zero discrepancies.
 
 A natural fast heuristic sorts items by value density $v_i / w_i$ and adds
 each item greedily if it fits (the #concept[density greedy heuristic]). It is
-exact for the *fractional* knapsack problem, but not for 0/1 knapsack. Over
-1200 random instances ($n = 24$, weights in $[1, 60]$, values in $[1, 100]$,
-capacity uniform in $[60, 360]$):
+exact for the *fractional* knapsack problem, but not for 0/1 knapsack.
+
+#block(width: 100%, breakable: false)[
+  #pseudocode-list(
+    stroke: 0.5pt + luma(180),
+    line-numbering: "1",
+    line-gap: 0.55em,
+    title: [*Algorithm 4.* Density greedy heuristic for 0/1 knapsack],
+  )[
+    + *input* items $(w_1, v_1), ..., (w_n, v_n)$ and capacity $W$
+    + $op("remaining") <- W$ #h(0.4em) and #h(0.4em) $S <- emptyset$
+    + sort item indices by non-increasing value density $v_i \/ w_i$
+    + *for* each item $i$ in the sorted order *do*
+      + *if* $w_i <= op("remaining")$ *then*
+        + $S <- S union {i}$
+        + $op("remaining") <- op("remaining") - w_i$
+      + *end*
+    + *end*
+    + *return* $sum_(i in S) v_i$
+  ]
+]
+
+The greedy scan takes $O(n log n)$ time for sorting and $O(n)$ space. Unlike
+the fractional knapsack relaxation, a 0/1 item that does not fit is skipped
+rather than partially taken, so a locally high-density choice can block a better
+combination later. Over 1200 random instances ($n = 24$, weights in $[1, 60]$,
+values in $[1, 100]$, capacity uniform in $[60, 360]$):
 
 #table(
   columns: (auto, auto),
