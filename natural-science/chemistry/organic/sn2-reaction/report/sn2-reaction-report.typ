@@ -17,15 +17,27 @@
 #set heading(numbering: "1.")
 #show heading: set text(font: ("Libertinus Sans", "Noto Sans CJK SC"))
 #show math.equation: set text(font: "Libertinus Math")
-#show math.equation.where(block: true): it => block(width: 100%, align(center, it))
+#show math.equation.where(block: true): it => block(width: 100%, align(
+  center,
+  it,
+))
 #show raw: set text(font: ("Cascadia Code", "Noto Sans Mono CJK SC"))
 #show raw.where(block: true): set text(size: 0.85em)
 #show raw.where(block: false): set text(fill: orange)
 #show link: set text(fill: blue)
 #show figure: it => block(width: 100%, align(center, it))
 
+#let concept(body) = highlight(
+  fill: rgb("#d7f5e5"),
+  extent: 2pt,
+  text(fill: rgb("#145a3a"), weight: "semibold", body),
+)
+
 #align(center)[
-  #text(size: 1.5em, weight: "bold")[The S#sub[N]2 Reaction: Mechanism, Evidence, and Historical Studies]
+  #text(
+    size: 1.5em,
+    weight: "bold",
+  )[The S#sub[N]2 Reaction: Mechanism, Evidence, and Historical Studies]
   #v(0.2em)
   #text(fill: gray)[Leaf: `natural-science/chemistry/organic/sn2-reaction/`]
 ]
@@ -43,7 +55,7 @@
   with backside attack?*
 ]
 
-The S#sub[N]2 reaction is the bimolecular nucleophilic substitution at a
+The #concept[S#sub[N]2 reaction] is the #concept[bimolecular nucleophilic substitution] at a
 saturated carbon. This report connects the mechanistic model, the experimental
 evidence for it, and the historical studies through which that evidence was
 established.
@@ -56,11 +68,13 @@ $(S)$-butan-2-ol:
 
 #figure(
   michem.reaction-route(
-    michem.reaction-stage("substrates",
+    michem.reaction-stage(
+      "substrates",
       michem.compound("CC[C@@H](C)Br", name: [(R)-2-bromobutane]),
       michem.compound("[OH-]", name: [hydroxide]),
     ),
-    michem.reaction-stage("products",
+    michem.reaction-stage(
+      "products",
       michem.compound("CC[C@H](C)O", name: [(S)-butan-2-ol]),
       michem.compound("[Br-]", name: [bromide]),
     ),
@@ -69,9 +83,9 @@ $(S)$-butan-2-ol:
     $(R)$-2-bromobutane with hydroxide.],
 )
 
-In the S#sub[N]2 transition state the carbon is approximately pentacoordinate:
-the incoming nucleophile and the departing halide occupy opposite faces, and
-the other three substituents flatten toward a plane. Electron flow runs from
+In the S#sub[N]2 #concept[transition state] the carbon is approximately
+pentacoordinate: the incoming nucleophile and the departing halide occupy
+opposite faces, and the other three substituents flatten toward a plane. Electron flow runs from
 the nucleophile to carbon and from the carbon-halogen bond to the leaving
 group:
 
@@ -81,12 +95,16 @@ group:
     michem.mol("sub", "CCBr", at: michem.near("oh", side: "east", gap: 40pt)),
     michem.highlight("sub", bonds: ((1, 2),), color: rgb("#6aaed680")),
     michem.electron-arrow(
-      michem.atom-ref("oh", 0), michem.atom-ref("sub", 1),
-      arc-angle: 70deg, route: "auto",
+      michem.atom-ref("oh", 0),
+      michem.atom-ref("sub", 1),
+      arc-angle: 70deg,
+      route: "auto",
     ),
     michem.electron-arrow(
-      michem.bond-ref("sub", 1, 2), michem.atom-ref("sub", 2),
-      arc-angle: 70deg, route: "auto",
+      michem.bond-ref("sub", 1, 2),
+      michem.atom-ref("sub", 2),
+      arc-angle: 70deg,
+      route: "auto",
     ),
     font: "Libertinus Serif",
   )],
@@ -96,8 +114,8 @@ group:
 
 Because the three spectator substituents umbrella through the planar
 pentacoordinate transition state, a chiral carbon inverts its configuration.
-This inversion is the stereochemical signature of a concerted bimolecular
-displacement.
+This inversion, the #concept[Walden inversion], is the stereochemical signature
+of a #concept[concerted] bimolecular displacement through #concept[backside attack].
 
 = Kinetic and steric evidence
 
@@ -115,10 +133,12 @@ Doubling the initial concentration therefore halves the half-life. The script
 illustrative rate constant: with $k = 0.010 "M"^(-1) "s"^(-1)$ and
 $c_0 = 0.10 "M"$,
 
-$ t_(1/2) = 1 / ((0.010 "M"^(-1) "s"^(-1))(0.10 "M")) = 1000 "s" approx 16.7 "min" . $
+$
+  t_(1/2) = 1 / ((0.010 "M"^(-1) "s"^(-1))(0.10 "M")) = 1000 "s" approx 16.7 "min" .
+$
 
 Halving $c_0$ to $0.050 "M"$ doubles the half-life to $2000 "s"$. This is
-the fingerprint of a second-order reaction rather than a first-order
+the fingerprint of a #concept[second-order reaction] rather than a first-order
 solvolysis.
 
 == Stereochemical evidence
@@ -137,8 +157,8 @@ reacting carbon should obstruct the transition state. Dostrovsky and Hughes
 (1946) measured a steep rate drop along the series methyl, ethyl, $n$-propyl,
 isobutyl, and neopentyl bromides with sodium ethoxide. De la Mare (1955)
 likewise found a large decrease from methyl to ethyl to isopropyl chloride with
-chloride ion in acetone. These trends are explained naturally by backside
-crowding, not by rate-limiting ionization to a free carbocation.
+chloride ion in acetone. These trends are explained naturally by #concept[steric hindrance]
+to backside approach, not by rate-limiting ionization to a free carbocation.
 
 == A modern caveat
 
@@ -250,17 +270,47 @@ transition-state region.
   align: (left, left, left),
   inset: 5pt,
   [*Year*], [*Study*], [*Contribution*],
-  [1850], [Williamson], [Ether formation from alkoxide + alkyl halide as early bimolecular substitution],
+  [1850],
+  [Williamson],
+  [Ether formation from alkoxide + alkyl halide as early bimolecular substitution],
+
   [1896], [Walden], [Walden cycle: substitution can invert a stereocenter],
-  [1935], [Gleave, Hughes, Ingold], [S#sub[N]1 and S#sub[N]2 classification; kinetics of sulphonium degradations],
-  [1935], [Hughes, Ingold], [Constitutional and solvent effects on substitution mechanism and rate],
-  [1935], [Hughes et al.], [Racemization vs. radioactive iodide uptake connects rate with inversion],
-  [1937], [Hughes, Ingold, Masterman], [Kinetics and Walden inversion for secondary $beta$-$n$-octyl halides],
-  [1946], [Dostrovsky, Hughes], [Steep steric rate drop across methyl to neopentyl bromides],
-  [1955], [de la Mare], [Chloride exchange in acetone: methyl > ethyl > isopropyl],
-  [2006], [Buchanan et al.], [Computational revisit of the Walden cycle via lactone intermediates],
-  [2008], [Mikosch et al.], [Ion imaging of gas-phase S#sub[N]2 dynamics and indirect pathways],
-  [2018], [Hamlin, Swart, Bickelhaupt], [Modern review and activation-strain interpretation of S#sub[N]2 trends],
+  [1935],
+  [Gleave, Hughes, Ingold],
+  [S#sub[N]1 and S#sub[N]2 classification; kinetics of sulphonium degradations],
+
+  [1935],
+  [Hughes, Ingold],
+  [Constitutional and solvent effects on substitution mechanism and rate],
+
+  [1935],
+  [Hughes et al.],
+  [Racemization vs. radioactive iodide uptake connects rate with inversion],
+
+  [1937],
+  [Hughes, Ingold, Masterman],
+  [Kinetics and Walden inversion for secondary $beta$-$n$-octyl halides],
+
+  [1946],
+  [Dostrovsky, Hughes],
+  [Steep steric rate drop across methyl to neopentyl bromides],
+
+  [1955],
+  [de la Mare],
+  [Chloride exchange in acetone: methyl > ethyl > isopropyl],
+
+  [2006],
+  [Buchanan et al.],
+  [Computational revisit of the Walden cycle via lactone intermediates],
+
+  [2008],
+  [Mikosch et al.],
+  [Ion imaging of gas-phase S#sub[N]2 dynamics and indirect pathways],
+
+  [2018],
+  [Hamlin, Swart, Bickelhaupt],
+  [Modern review and activation-strain interpretation of S#sub[N]2 trends],
+
   [2021], [Wester], [Fifty-year review of gas-phase nucleophilic substitution],
 )
 
@@ -326,15 +376,15 @@ citations, licenses, and source PDF paths are recorded in `figures/source.yaml`.
 Three lines of evidence converge on the same S#sub[N]2 model:
 
 1. *Second-order kinetics* show that substrate and nucleophile meet in the
-   rate-determining step. The rate law $op("rate") = k[R X][N u]$ is
-   checked in `../src/second_order_kinetics.py`.
+  rate-determining step. The rate law $op("rate") = k[R X][N u]$ is
+  checked in `../src/second_order_kinetics.py`.
 2. *Inversion* of a chiral substrate rules out a long-lived free carbocation
-   and supports backside attack. Walden's nineteenth-century stereochemical
-   observation was converted into a kinetic-stereochemical link by isotope
-   experiments in 1935.
+  and supports backside attack. Walden's nineteenth-century stereochemical
+  observation was converted into a kinetic-stereochemical link by isotope
+  experiments in 1935.
 3. *Steric sensitivity* along methyl-ethyl-isopropyl and neopentyl series
-   shows that the reaction is sensitive to crowding at the reacting carbon,
-   consistent with a pentacoordinate transition state.
+  shows that the reaction is sensitive to crowding at the reacting carbon,
+  consistent with a pentacoordinate transition state.
 
 Modern gas-phase and computational work does not overturn this model; it
 replaces the simple single-barrier sketch with a richer landscape of ion-dipole
@@ -359,47 +409,47 @@ transition-state landscape.
 
 - Walden, P. (1896). Ueber die gegenseitige Umwandlung optischer Antipoden.
   _Berichte der deutschen chemischen Gesellschaft_ 29(1), 133-138.
-  DOI: [10.1002/cber.18960290127](https://doi.org/10.1002/cber.18960290127)
+  DOI: #link("https://doi.org/10.1002/cber.18960290127")[10.1002/cber.18960290127]
 - Williamson, A. (1850). Theory of aetherification. _The London, Edinburgh,
   and Dublin Philosophical Magazine and Journal of Science_ 37, 350-356.
-  DOI: [10.1080/14786445008646627](https://doi.org/10.1080/14786445008646627)
+  DOI: #link("https://doi.org/10.1080/14786445008646627")[10.1080/14786445008646627]
 - Gleave, J. L.; Hughes, E. D.; Ingold, C. K. (1935). Mechanism of substitution
   at a saturated carbon atom. Part III. Kinetics of the degradations of
   sulphonium compounds. _J. Chem. Soc._ 236.
-  DOI: [10.1039/JR9350000236](https://doi.org/10.1039/JR9350000236)
+  DOI: #link("https://doi.org/10.1039/JR9350000236")[10.1039/JR9350000236]
 - Hughes, E. D.; Ingold, C. K. (1935). Mechanism of substitution at a saturated
   carbon atom. Part IV. A discussion of constitutional and solvent effects on
   the mechanism, kinetics, velocity, and orientation of substitution.
   _J. Chem. Soc._ 244.
-  DOI: [10.1039/JR9350000244](https://doi.org/10.1039/JR9350000244)
+  DOI: #link("https://doi.org/10.1039/JR9350000244")[10.1039/JR9350000244]
 - Hughes, E. D.; Juliusburger, F.; Masterman, S.; Topley, B.; Weiss, J. (1935).
   Aliphatic substitution and the Walden inversion. Part I. _J. Chem. Soc._
   1525-1529.
-  DOI: [10.1039/JR9350001525](https://doi.org/10.1039/JR9350001525)
+  DOI: #link("https://doi.org/10.1039/JR9350001525")[10.1039/JR9350001525]
 - Hughes, E. D.; Ingold, C. K.; Masterman, S. (1937). Reaction kinetics and the
   Walden inversion. Part I. Homogeneous hydrolysis and alcoholysis of
   $beta$-$n$-octyl halides. _J. Chem. Soc._ 1196-1201.
-  DOI: [10.1039/JR9370001196](https://doi.org/10.1039/JR9370001196)
+  DOI: #link("https://doi.org/10.1039/JR9370001196")[10.1039/JR9370001196]
 - Dostrovsky, I.; Hughes, E. D. (1946). Mechanism of substitution at a
   saturated carbon atom. Part XXVI. The role of steric hindrance. _J. Chem.
   Soc._ 157-161.
-  DOI: [10.1039/JR9460000157](https://doi.org/10.1039/JR9460000157)
+  DOI: #link("https://doi.org/10.1039/JR9460000157")[10.1039/JR9460000157]
 - de la Mare, P. B. D. (1955). Mechanism of substitution at a saturated carbon
   atom. Part XLII. Kinetics of the interaction of chloride ions with simple
   alkyl chlorides in acetone. _J. Chem. Soc._ 3169.
-  DOI: [10.1039/JR9550003169](https://doi.org/10.1039/JR9550003169)
+  DOI: #link("https://doi.org/10.1039/JR9550003169")[10.1039/JR9550003169]
 - Buchanan, J. G.; Diggle, R. A.; Ruggiero, G. D.; Williams, I. H. (2006). The
   Walden cycle revisited: a computational study of competitive ring closure to
   $alpha$- and $beta$-lactones. _Chem. Commun._ 1106-1108.
-  DOI: [10.1039/b517461a](https://doi.org/10.1039/b517461a)
+  DOI: #link("https://doi.org/10.1039/b517461a")[10.1039/b517461a]
 - Mikosch, J.; Trippel, S.; Eichhorn, C.; Otto, R.; Lourderaj, U.; Zhang, J.
   X.; Hase, W. L.; Weidemüller, M.; Wester, R. (2008). Imaging nucleophilic
   substitution dynamics. _Science_ 319, 183-186.
-  DOI: [10.1126/science.1150238](https://doi.org/10.1126/science.1150238)
+  DOI: #link("https://doi.org/10.1126/science.1150238")[10.1126/science.1150238]
 - Hamlin, T. A.; Swart, M.; Bickelhaupt, F. M. (2018). Nucleophilic
   substitution (S#sub[N]2): dependence on nucleophile, leaving group, central
   atom, substituents, and solvent. _ChemPhysChem_ 19, 1315-1330.
-  DOI: [10.1002/cphc.201701363](https://doi.org/10.1002/cphc.201701363)
+  DOI: #link("https://doi.org/10.1002/cphc.201701363")[10.1002/cphc.201701363]
 - Wester, R. (2021). Fifty years of nucleophilic substitution in the gas
   phase. _Mass Spectrometry Reviews_ 41, 627-644.
-  DOI: [10.1002/mas.21705](https://doi.org/10.1002/mas.21705)
+  DOI: #link("https://doi.org/10.1002/mas.21705")[10.1002/mas.21705]

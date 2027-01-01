@@ -14,7 +14,9 @@ natural-science/chemistry/organic/<object-slug>/
         └── source.yaml
 ```
 
-Current objects are `sn1-reaction/` and `sn2-reaction/`, with reports
-`report/sn1-reaction-report.typ` and `report/sn2-reaction-report.typ`.
+Current objects are `sn1-reaction/`, `sn2-reaction/`, `e1-reaction/`, and
+`e2-reaction/`, with reports
+`report/sn1-reaction-report.typ`, `report/sn2-reaction-report.typ`,
+`report/e1-reaction-report.typ`, and `report/e2-reaction-report.typ`.
 
 Start from the repository-level `.templates/` folder.
