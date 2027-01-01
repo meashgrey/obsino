@@ -1,0 +1,50 @@
+# Source records for local figures in report/figures/.
+# Every image used in the report must have an entry here and a caption citation.
+
+- file: clayden-e2-general-mechanism.png
+  source:
+    authors: ["Jonathan Clayden", "Nick Greeves", "Stuart Warren"]
+    title: "Organic Chemistry, 2nd edition, Chapter 17: Elimination reactions"
+    publisher: "Oxford University Press"
+    year: 2012
+    isbn: "978-0-19-927029-3"
+    figure: "General mechanism for E2 elimination and rate equation, page 386"
+    doi: null
+    url: null
+    license: "All rights reserved (Oxford University Press); local reference excerpt"
+  local_pdf: "/home/ashgrey/.ferref/books/2nd-organic-chemistry-clayden.pdf"
+  retrieved: "2026-12-30"
+  retrieved_via: "local ferref books library"
+  crop: "PDF page 413 rendered at 300 dpi with pdftoppm and cropped to the E2 mechanism and rate equation"
+
+- file: clayden-e2-anti-periplanar.png
+  source:
+    authors: ["Jonathan Clayden", "Nick Greeves", "Stuart Warren"]
+    title: "Organic Chemistry, 2nd edition, Chapter 17: Elimination reactions"
+    publisher: "Oxford University Press"
+    year: 2012
+    isbn: "978-0-19-927029-3"
+    figure: "Anti-periplanar and syn-periplanar orbital overlap in E2 elimination, page 395"
+    doi: null
+    url: null
+    license: "All rights reserved (Oxford University Press); local reference excerpt"
+  local_pdf: "/home/ashgrey/.ferref/books/2nd-organic-chemistry-clayden.pdf"
+  retrieved: "2026-12-30"
+  retrieved_via: "local ferref books library"
+  crop: "PDF page 422 rendered at 300 dpi with pdftoppm and cropped to the orbital-overlap diagram"
+
+- file: clayden-e2-stereospecific.png
+  source:
+    authors: ["Jonathan Clayden", "Nick Greeves", "Stuart Warren"]
+    title: "Organic Chemistry, 2nd edition, Chapter 17: Elimination reactions"
+    publisher: "Oxford University Press"
+    year: 2012
+    isbn: "978-0-19-927029-3"
+    figure: "Stereospecific E2 elimination of two diastereoisomers giving E and Z alkenes, page 396"
+    doi: null
+    url: null
+    license: "All rights reserved (Oxford University Press); local reference excerpt"
+  local_pdf: "/home/ashgrey/.ferref/books/2nd-organic-chemistry-clayden.pdf"
+  retrieved: "2026-12-30"
+  retrieved_via: "local ferref books library"
+  crop: "PDF page 423 rendered at 300 dpi with pdftoppm and cropped to the two stereospecific elimination schemes"
