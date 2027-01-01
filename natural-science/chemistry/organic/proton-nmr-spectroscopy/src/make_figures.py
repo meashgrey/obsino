@@ -57,7 +57,7 @@ def lorentzian(x: np.ndarray, x0: float, gamma: float) -> np.ndarray:
 def spectrum_grid(
     lines: list[dict], observe_mhz: float = 400.0
 ) -> tuple[np.ndarray, np.ndarray]:
-    ppm = np.linspace(0.0, 10.8, 7000)
+    ppm = np.linspace(0.0, 10.8, 2500)
     hz = ppm * observe_mhz
     y = np.zeros_like(ppm)
     for line in lines:
@@ -231,6 +231,18 @@ def figure_real_spectra() -> None:
         ppm = parsed["ppm"]
         y = parsed["intensity"]
         y = y / np.max(y) * 100.0
+        view_hi, view_lo = view[slug]
+        mask = (ppm >= view_lo) & (ppm <= view_hi)
+        ppm_view = ppm[mask]
+        y_view = y[mask]
+        # decimate uniformly for a compact SVG while preserving the curve shape
+        target = 1800
+        if len(ppm_view) > target:
+            keep = np.linspace(0, len(ppm_view) - 1, target).astype(int)
+            ppm = ppm_view[keep]
+            y = y_view[keep]
+        else:
+            ppm, y = ppm_view, y_view
         ax.plot(ppm, y, color="#1f7a6d", lw=0.8)
         ax.fill_between(ppm, 0, y, color="#1f7a6d", alpha=0.08)
         hi, lo = view[slug]
