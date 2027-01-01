@@ -126,14 +126,6 @@ the C-H bond into the developing $pi$ bond, and from the C-X bond to the
 leaving group. This three-centre electron movement is the defining feature that
 separates E2 from the stepwise E1 and E1cB mechanisms:
 
-#figure(
-  image("figures/clayden-e2-general-mechanism.png", width: 94%),
-  caption: [General mechanism and rate equation for E2 elimination. Source:
-    J. Clayden, N. Greeves, S. Warren, *Organic Chemistry*, 2nd ed., Oxford
-    University Press (2012), Chapter 17, p. 386, ISBN 978-0-19-927029-3
-    (no DOI). Copyright Oxford University Press; local reference excerpt.],
-)
-
 == The anti-periplanar requirement
 
 The new $pi$ bond is built from the old C-H $sigma$ bond and the C-X
@@ -142,36 +134,18 @@ dihedral angle is $180 degree$, the #concept[anti-periplanar] arrangement.
 The alternative syn-periplanar arrangement is eclipsed and its orbitals are
 less parallel, so it is higher in energy:
 
-#figure(
-  image("figures/clayden-e2-anti-periplanar.png", width: 92%),
-  caption: [Orbital overlap in the anti-periplanar and syn-periplanar
-    arrangements. Source: J. Clayden, N. Greeves, S. Warren, *Organic
-    Chemistry*, 2nd ed., Oxford University Press (2012), Chapter 17, p. 395,
-    ISBN 978-0-19-927029-3 (no DOI). Copyright Oxford University Press; local
-    reference excerpt.],
-)
-
 This geometric demand explains several observations that a simple "base removes
 a proton" picture misses:
 
 - A given diastereoisomer can react only through conformers in which H and X
   are anti-periplanar. E2 is therefore #concept[stereospecific]: each
   diastereoisomer of the starting material gives a different alkene geometry,
-  as the two diastereoisomers below give the E and Z alkenes respectively.
+  for example, two diastereoisomers can give the E and Z alkenes respectively.
 - In cyclohexanes, both the C-H and C-X bonds must be axial to be
   anti-periplanar. An equatorial leaving group is anti-periplanar only to C-C
   bonds and cannot undergo E2 until ring inversion places it axial.
 - Vinyl bromides eliminate to alkynes fastest when Br and the $beta$-H are
   trans, again because that is the anti-periplanar arrangement.
-
-#figure(
-  image("figures/clayden-e2-stereospecific.png", width: 94%),
-  caption: [Stereospecific E2 elimination: two diastereoisomers give different
-    alkene geometries through their anti-periplanar conformers. Source:
-    J. Clayden, N. Greeves, S. Warren, *Organic Chemistry*, 2nd ed., Oxford
-    University Press (2012), Chapter 17, p. 396, ISBN 978-0-19-927029-3
-    (no DOI). Copyright Oxford University Press; local reference excerpt.],
-)
 
 The reaction is #concept[stereoselective] when more than one product is
 accessible and the pathway of lower activation energy predominates. It is

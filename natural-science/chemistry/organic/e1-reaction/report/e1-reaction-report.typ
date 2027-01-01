@@ -134,14 +134,6 @@ the empty p orbital is aligned with the breaking C-H bond. The base does not
 appear in the rate law because it acts after the rate-determining step. This
 is why E1 is unimolecular: the rate depends on the substrate alone.
 
-#figure(
-  image("figures/clayden-e1-general-mechanism.png", width: 94%),
-  caption: [General mechanism and rate equation for E1 elimination. Source:
-    J. Clayden, N. Greeves, S. Warren, *Organic Chemistry*, 2nd ed., Oxford
-    University Press (2012), Chapter 17, p. 386, ISBN 978-0-19-927029-3
-    (no DOI). Copyright Oxford University Press; local reference excerpt.],
-)
-
 == Which substrates can ionize?
 
 E1 requires a carbocation stable enough to form in the rate-determining step.
@@ -175,16 +167,6 @@ For stereoselectivity, the geometry of the alkene is decided when the proton is
 lost from the carbocation conformer in which the breaking C-H bond is parallel
 to the vacant p orbital. The transition state leading to the less hindered E
 alkene is lower in energy, so the E alkene predominates:
-
-#figure(
-  image("figures/clayden-e1-stereoselective.png", width: 96%),
-  caption: [Stereoselective formation of an E alkene by E1 elimination: two
-    aligned carbocation conformers lead to competing transition states, with
-    the less hindered one favouring the E alkene. Source: J. Clayden,
-    N. Greeves, S. Warren, *Organic Chemistry*, 2nd ed., Oxford University
-    Press (2012), Chapter 17, p. 393, ISBN 978-0-19-927029-3 (no DOI).
-    Copyright Oxford University Press; local reference excerpt.],
-)
 
 A classic example is the elimination from 1,2-diphenylpropan-1-ol with
 sulfuric acid, which gives 95% E alkene and 5% Z alkene. The same logic applies
@@ -265,15 +247,6 @@ protonated hydroxyl groups, quaternary ammonium groups, and sulfonate esters
 Hydroxide itself is never a leaving group in E2 because the base would
 deprotonate the O-H group instead, but it can leave from an already formed
 alkoxide in an E1cB reaction.
-
-#figure(
-  image("figures/clayden-elimination-vs-substitution.png", width: 96%),
-  caption: [Elimination versus substitution summary across substrate classes
-    and nucleophile/bases. Source: J. Clayden, N. Greeves, S. Warren,
-    *Organic Chemistry*, 2nd ed., Oxford University Press (2012), Chapter 17,
-    p. 404, ISBN 978-0-19-927029-3 (no DOI). Copyright Oxford University
-    Press; local reference excerpt.],
-)
 
 == Contrast with E1cB and E2
 

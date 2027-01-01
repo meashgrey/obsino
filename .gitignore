@@ -1,10 +1,12 @@
 **/*.pdf
 **/*.jpg
+**/*.jpeg
 **/*.png
 **/*.webp
-!**/figures/*.png
-!**/figures/*.jpg
-!**/figures/*.webp
+**/*.gif
+**/*.bmp
+**/*.tif
+**/*.tiff
 **/__pycache__
 **/.venv
 **/.vscode

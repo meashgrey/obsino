@@ -379,36 +379,6 @@ mostly to solvent-substrate interactions and leaving-group stabilization.
   [Borderline S#sub[N]1-S#sub[N]2 DFT with explicit solvation],
 )
 
-= Original literature figures
-
-The local `ferref` library was searched for the cited works. Open-access PDFs
-were attached with the contact email supplied for Unpaywall:
-
-- K. N. de Andrade et al. (2024), `deandrade2024.pdf` - open access via PubMed
-  Central.
-
-The historical J. Chem. Soc., J. Am. Chem. Soc., and Chemical Reviews papers had
-no open-access PDF listed by Unpaywall. The two excerpts below are rendered from
-the attached original PDF at 200 dpi and kept locally in `figures/`. Exact
-citations, licenses, and source PDF paths are recorded in `figures/source.yaml`.
-
-#figure(
-  image("figures/deandrade2024-title.png", width: 100%),
-  caption: [Title and author header of the 2024 borderline S#sub[N]1-S#sub[N]2
-    study. Source: K. N. de Andrade, B. P. Peixoto, J. W. M. Carneiro,
-    R. G. Fiorot, *RSC Advances* 14(7), 4692-4701 (2024), page 4692,
-    DOI: 10.1039/d4ra00066h. Open access (CC BY-NC 3.0) via `ferref` /
-    PubMed Central.],
-)
-
-#figure(
-  image("figures/deandrade2024-figure8-oferrall-jencks.png", width: 72%),
-  caption: [More O'Ferrall-Jencks diagram for isopropyl chloride hydrolysis,
-    Figure 8. Source: K. N. de Andrade, B. P. Peixoto, J. W. M. Carneiro,
-    R. G. Fiorot, *RSC Advances* 14(7), 4692-4701 (2024), Figure 8,
-    page 4698, DOI: 10.1039/d4ra00066h. Open access (CC BY-NC 3.0) via
-    `ferref` / PubMed Central.],
-)
 
 = Synthesis and conclusion
 
