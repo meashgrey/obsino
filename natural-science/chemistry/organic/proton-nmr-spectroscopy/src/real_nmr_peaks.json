@@ -1,0 +1,218 @@
+{
+  "ethylbenzene": {
+    "title": "ethylbenzene",
+    "solvent": "DMSO-d6",
+    "frequency_MHz": 400.082470657773,
+    "origin": "cheminfo/nmrium public/data/ethylbenzene/1h.jdx",
+    "expected_signals": [
+      {
+        "shift_ppm": 1.19,
+        "assignment": "CH3 triplet (3H); J ~7 Hz"
+      },
+      {
+        "shift_ppm": 2.61,
+        "assignment": "CH2 quartet (2H); J ~7 Hz"
+      },
+      {
+        "shift_ppm": 7.2,
+        "assignment": "aromatic multiplet (5H)"
+      }
+    ],
+    "file": "ethylbenzene-1h.jdx",
+    "detected_solvent": "DMSO",
+    "SW_ppm": 20.5549725710447,
+    "OFFSET_ppm": 16.45296,
+    "n_points": 65112,
+    "ppm_min": -4.102,
+    "ppm_max": 16.453,
+    "observed_peaks": [
+      {
+        "ppm": 1.198,
+        "intensity": 28.44
+      },
+      {
+        "ppm": 2.605,
+        "intensity": 17.52
+      },
+      {
+        "ppm": 3.429,
+        "intensity": 4.11
+      },
+      {
+        "ppm": 7.206,
+        "intensity": 26.13
+      },
+      {
+        "ppm": 7.28,
+        "intensity": 19.32
+      }
+    ]
+  },
+  "ethyl-vinyl-ether": {
+    "title": "ethyl vinyl ether",
+    "solvent": "DMSO-d6",
+    "frequency_MHz": 400.112,
+    "origin": "cheminfo/nmrium public/data/ethylvinylether/1h.jdx",
+    "expected_signals": [
+      {
+        "shift_ppm": 1.31,
+        "assignment": "CH3 triplet (3H); J ~7 Hz"
+      },
+      {
+        "shift_ppm": 3.76,
+        "assignment": "OCH2 quartet (2H); J ~7 Hz"
+      },
+      {
+        "shift_ppm": 4.01,
+        "assignment": "terminal vinyl CH2 (1H, dd)"
+      },
+      {
+        "shift_ppm": 6.45,
+        "assignment": "vinyl CH (1H, dd)"
+      }
+    ],
+    "file": "ethyl-vinyl-ether-1h.jdx",
+    "detected_solvent": "<DMSO>",
+    "SW_ppm": 12.0158663266593,
+    "OFFSET_ppm": 11.00659,
+    "n_points": 16384,
+    "ppm_min": -1.009,
+    "ppm_max": 11.007,
+    "observed_peaks": [
+      {
+        "ppm": 1.309,
+        "intensity": 27.89
+      },
+      {
+        "ppm": 3.763,
+        "intensity": 13.1
+      },
+      {
+        "ppm": 3.798,
+        "intensity": 4.34
+      },
+      {
+        "ppm": 4.008,
+        "intensity": 8.11
+      },
+      {
+        "ppm": 4.18,
+        "intensity": 7.94
+      },
+      {
+        "ppm": 4.215,
+        "intensity": 8.21
+      },
+      {
+        "ppm": 6.447,
+        "intensity": 3.67
+      },
+      {
+        "ppm": 6.484,
+        "intensity": 3.56
+      }
+    ]
+  },
+  "aspirin": {
+    "title": "aspirin (acetylsalicylic acid)",
+    "solvent": "CDCl3",
+    "frequency_MHz": 300.132250975,
+    "origin": "cheminfo/nmrium public/data/50-78-2/1h.dx (second block, NMR SPECTRUM)",
+    "expected_signals": [
+      {
+        "shift_ppm": 2.29,
+        "assignment": "acetyl CH3 singlet (3H)"
+      },
+      {
+        "shift_ppm": 7.1,
+        "assignment": "aromatic CH multiplets (4H) between 7.1 and 8.3 ppm"
+      }
+    ],
+    "file": "aspirin-1h.dx",
+    "detected_solvent": "CDCl3",
+    "SW_ppm": 15.9572055821827,
+    "OFFSET_ppm": 15.47866,
+    "n_points": 32753,
+    "ppm_min": -0.478,
+    "ppm_max": 15.478,
+    "observed_peaks": [
+      {
+        "ppm": 2.295,
+        "intensity": 36.77
+      },
+      {
+        "ppm": 7.081,
+        "intensity": 6.47
+      },
+      {
+        "ppm": 7.28,
+        "intensity": 7.02
+      },
+      {
+        "ppm": 7.526,
+        "intensity": 5.91
+      },
+      {
+        "ppm": 8.025,
+        "intensity": 6.23
+      },
+      {
+        "ppm": 8.245,
+        "intensity": 3.53
+      }
+    ]
+  },
+  "boc-alanine": {
+    "title": "N-Boc-L-alanine",
+    "solvent": "DMSO-d6",
+    "frequency_MHz": 400.1388,
+    "origin": "cheminfo/nmrium public/data/BocAA/1h.jdx",
+    "expected_signals": [
+      {
+        "shift_ppm": 1.38,
+        "assignment": "Boc tBu (9H) + alanine CH3 (3H) overlapping"
+      },
+      {
+        "shift_ppm": 3.79,
+        "assignment": "alanine CH (1H, q-like)"
+      },
+      {
+        "shift_ppm": 6.85,
+        "assignment": "carbamate NH (1H, broad)"
+      },
+      {
+        "shift_ppm": 12.41,
+        "assignment": "carboxylic acid COOH (1H, broad)"
+      }
+    ],
+    "file": "boc-alanine-1h.jdx",
+    "detected_solvent": "<DMSO>",
+    "SW_ppm": 14.0400719152701,
+    "OFFSET_ppm": 13.29519,
+    "n_points": 16384,
+    "ppm_min": -0.744,
+    "ppm_max": 13.295,
+    "observed_peaks": [
+      {
+        "ppm": 0.868,
+        "intensity": 23.87
+      },
+      {
+        "ppm": 1.382,
+        "intensity": 65.25
+      },
+      {
+        "ppm": 2.5,
+        "intensity": 5.04
+      },
+      {
+        "ppm": 3.789,
+        "intensity": 3.06
+      },
+      {
+        "ppm": 12.408,
+        "intensity": 3.52
+      }
+    ]
+  }
+}

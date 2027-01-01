@@ -1,0 +1,10 @@
+[project]
+name = "organic-infrared-spectroscopy"
+version = "0.1.0"
+description = "Parsing, analysis, and plotting of real NIST WebBook gas-phase IR spectra"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "matplotlib>=3.9",
+]

@@ -1,0 +1,77 @@
+# Source records for local figures in report/figures/.
+# Every image used in the report has an entry here and a caption citation.
+
+- file: real-ei-spectra.svg
+  source:
+    title: "Real 70 eV EI mass spectra of six organic compounds"
+    authors: ["MassBank contributors: TAJIMA S; MASS SPECTROSCOPY SOC. OF JAPAN; YAMAMOTO M"]
+    dataset: "MassBank/MassBank-data, release 2026.11"
+    year: 2026
+    doi: "10.5281/zenodo.3378723"
+    url: "https://github.com/MassBank/MassBank-data"
+    license: "CC BY-NC-SA (each MassBank record)"
+    records:
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP006778"
+        compound: "ethanol"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP006778.txt"
+        license: "CC BY-NC-SA"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP007680"
+        compound: "acetone"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP007680.txt"
+        license: "CC BY-NC-SA"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP001797"
+        compound: "ethyl acetate"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP001797.txt"
+        license: "CC BY-NC-SA"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP004693"
+        compound: "toluene"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP004693.txt"
+        license: "CC BY-NC-SA"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP001821"
+        compound: "butyl chloride"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP001821.txt"
+        license: "CC BY-NC-SA"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP008922"
+        compound: "sec-butyl bromide"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP008922.txt"
+        license: "CC BY-NC-SA"
+  generated_by: "src/make_figures.py"
+  script: "figure_real_spectra"
+  data: "src/analysis_results.json normalized_peaks computed by src/analyse_spectra.py from vendored raw records"
+  retrieved: "2027-01-01"
+
+- file: isotope-patterns.svg
+  source:
+    title: "Observed versus natural-abundance isotope patterns in real EI spectra"
+    authors: ["MassBank contributors: MASS SPECTROSCOPY SOC. OF JAPAN; YAMAMOTO M; TAJIMA S"]
+    dataset: "MassBank/MassBank-data, release 2026.11"
+    year: 2026
+    doi: "10.5281/zenodo.3378723"
+    url: "https://github.com/MassBank/MassBank-data"
+    license: "CC BY-NC-SA (MassBank records)"
+    records:
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP004693"
+        compound: "toluene"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP004693.txt"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP008922"
+        compound: "sec-butyl bromide"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP008922.txt"
+      - accession: "MSBNK-Fac_Eng_Univ_Tokyo-JP001821"
+        compound: "butyl chloride"
+        local_file: "src/data/massbank/MSBNK-Fac_Eng_Univ_Tokyo-JP001821.txt"
+  generated_by: "src/make_figures.py"
+  script: "figure_isotopes"
+  data: "Natural isotope abundances from IUPAC representative values convolved in src/analyse_spectra.py"
+
+- file: molecular-ion-survival.svg
+  source:
+    title: "Molecular-ion survival across functional groups in real 70 eV EI spectra"
+    authors: ["MassBank contributors: TAJIMA S; MASS SPECTROSCOPY SOC. OF JAPAN; YAMAMOTO M"]
+    dataset: "MassBank/MassBank-data, release 2026.11"
+    year: 2026
+    doi: "10.5281/zenodo.3378723"
+    url: "https://github.com/MassBank/MassBank-data"
+    license: "CC BY-NC-SA (each MassBank record)"
+  generated_by: "src/make_figures.py"
+  script: "figure_molecular_ion_survival"
+  data: "src/analysis_results.json molecular_ion_percent values computed from vendored MassBank records"

@@ -1,0 +1,646 @@
+[
+  {
+    "accession": "MSBNK-Fac_Eng_Univ_Tokyo-JP001797",
+    "title": "ACETIC ACID ETHYL ESTER; EI-B; MS",
+    "names": [
+      "ACETIC ACID ETHYL ESTER",
+      "ETHYL ACETATE"
+    ],
+    "formula": "C4H8O2",
+    "exact_mass": 88.05243,
+    "smiles": "CCOC(C)=O",
+    "inchi": "InChI=1S/C4H8O2/c1-3-6-4(2)5/h3H2,1-2H3",
+    "instrument": "HITACHI RMU-7M",
+    "instrument_type": "EI-B",
+    "ionization_energy": "70 eV",
+    "ion_mode": "POSITIVE",
+    "authors": "TAJIMA S, GUNMA COLLEGE OF TECHNOLOGY",
+    "license": "CC BY-NC-SA",
+    "splash": "splash10-0006-9000000000-4fbfd506d2d6d053e57f",
+    "num_peaks": 11,
+    "peaks": [
+      {
+        "mz": 15.0,
+        "intensity": 5.72,
+        "rel_int": 57.0
+      },
+      {
+        "mz": 27.0,
+        "intensity": 6.9,
+        "rel_int": 69.0
+      },
+      {
+        "mz": 29.0,
+        "intensity": 15.78,
+        "rel_int": 158.0
+      },
+      {
+        "mz": 42.0,
+        "intensity": 5.13,
+        "rel_int": 51.0
+      },
+      {
+        "mz": 43.0,
+        "intensity": 99.99,
+        "rel_int": 999.0
+      },
+      {
+        "mz": 44.0,
+        "intensity": 3.45,
+        "rel_int": 35.0
+      },
+      {
+        "mz": 45.0,
+        "intensity": 14.5,
+        "rel_int": 145.0
+      },
+      {
+        "mz": 61.0,
+        "intensity": 13.81,
+        "rel_int": 138.0
+      },
+      {
+        "mz": 70.0,
+        "intensity": 8.78,
+        "rel_int": 88.0
+      },
+      {
+        "mz": 73.0,
+        "intensity": 4.24,
+        "rel_int": 42.0
+      },
+      {
+        "mz": 88.0,
+        "intensity": 3.25,
+        "rel_int": 33.0
+      }
+    ]
+  },
+  {
+    "accession": "MSBNK-Fac_Eng_Univ_Tokyo-JP001821",
+    "title": "BUTYL CHLORIDE; EI-B; MS",
+    "names": [
+      "BUTYL CHLORIDE",
+      "1-CHLOROBUTANE"
+    ],
+    "formula": "C4H9Cl",
+    "exact_mass": 92.03928,
+    "smiles": "CCCCCl",
+    "inchi": "InChI=1S/C4H9Cl/c1-2-3-4-5/h2-4H2,1H3",
+    "instrument": "HITACHI RMU-7M",
+    "instrument_type": "EI-B",
+    "ionization_energy": "70 eV",
+    "ion_mode": "POSITIVE",
+    "authors": "TAJIMA S, GUNMA COLLEGE OF TECHNOLOGY",
+    "license": "CC BY-NC-SA",
+    "splash": "splash10-0a6u-9000000000-0350104e9b48c471c55a",
+    "num_peaks": 19,
+    "peaks": [
+      {
+        "mz": 26.0,
+        "intensity": 3.46,
+        "rel_int": 35.0
+      },
+      {
+        "mz": 27.0,
+        "intensity": 27.85,
+        "rel_int": 279.0
+      },
+      {
+        "mz": 28.0,
+        "intensity": 15.23,
+        "rel_int": 152.0
+      },
+      {
+        "mz": 29.0,
+        "intensity": 19.54,
+        "rel_int": 195.0
+      },
+      {
+        "mz": 31.0,
+        "intensity": 1.23,
+        "rel_int": 12.0
+      },
+      {
+        "mz": 38.0,
+        "intensity": 1.38,
+        "rel_int": 14.0
+      },
+      {
+        "mz": 39.0,
+        "intensity": 10.69,
+        "rel_int": 107.0
+      },
+      {
+        "mz": 40.0,
+        "intensity": 2.31,
+        "rel_int": 23.0
+      },
+      {
+        "mz": 41.0,
+        "intensity": 62.46,
+        "rel_int": 625.0
+      },
+      {
+        "mz": 42.0,
+        "intensity": 4.92,
+        "rel_int": 49.0
+      },
+      {
+        "mz": 43.0,
+        "intensity": 33.23,
+        "rel_int": 332.0
+      },
+      {
+        "mz": 49.0,
+        "intensity": 2.38,
+        "rel_int": 24.0
+      },
+      {
+        "mz": 51.0,
+        "intensity": 1.54,
+        "rel_int": 15.0
+      },
+      {
+        "mz": 55.0,
+        "intensity": 8.15,
+        "rel_int": 82.0
+      },
+      {
+        "mz": 56.0,
+        "intensity": 99.99,
+        "rel_int": 999.0
+      },
+      {
+        "mz": 57.0,
+        "intensity": 9.92,
+        "rel_int": 99.0
+      },
+      {
+        "mz": 62.0,
+        "intensity": 1.62,
+        "rel_int": 16.0
+      },
+      {
+        "mz": 63.0,
+        "intensity": 5.85,
+        "rel_int": 59.0
+      },
+      {
+        "mz": 65.0,
+        "intensity": 1.62,
+        "rel_int": 16.0
+      }
+    ]
+  },
+  {
+    "accession": "MSBNK-Fac_Eng_Univ_Tokyo-JP004693",
+    "title": "TOLUENE; EI-B; MS",
+    "names": [
+      "TOLUENE"
+    ],
+    "formula": "C7H8",
+    "exact_mass": 92.0626,
+    "smiles": "Cc(c1)cccc1",
+    "inchi": "InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3",
+    "instrument": "JEOL JMS-D-3000",
+    "instrument_type": "EI-B",
+    "ionization_energy": "70 eV",
+    "ion_mode": "POSITIVE",
+    "authors": "MASS SPECTROSCOPY SOC. OF JAPAN (MSSJ)",
+    "license": "CC BY-NC-SA",
+    "splash": "splash10-0006-9000000000-52239a45c9c9b566eb6b",
+    "num_peaks": 20,
+    "peaks": [
+      {
+        "mz": 45.0,
+        "intensity": 8.93,
+        "rel_int": 89.0
+      },
+      {
+        "mz": 46.0,
+        "intensity": 9.15,
+        "rel_int": 92.0
+      },
+      {
+        "mz": 49.0,
+        "intensity": 1.2,
+        "rel_int": 12.0
+      },
+      {
+        "mz": 50.0,
+        "intensity": 11.62,
+        "rel_int": 116.0
+      },
+      {
+        "mz": 51.0,
+        "intensity": 22.81,
+        "rel_int": 228.0
+      },
+      {
+        "mz": 52.0,
+        "intensity": 6.08,
+        "rel_int": 61.0
+      },
+      {
+        "mz": 53.0,
+        "intensity": 3.64,
+        "rel_int": 36.0
+      },
+      {
+        "mz": 61.0,
+        "intensity": 5.0,
+        "rel_int": 50.0
+      },
+      {
+        "mz": 62.0,
+        "intensity": 10.23,
+        "rel_int": 102.0
+      },
+      {
+        "mz": 63.0,
+        "intensity": 26.93,
+        "rel_int": 269.0
+      },
+      {
+        "mz": 64.0,
+        "intensity": 6.08,
+        "rel_int": 61.0
+      },
+      {
+        "mz": 65.0,
+        "intensity": 49.52,
+        "rel_int": 495.0
+      },
+      {
+        "mz": 66.0,
+        "intensity": 5.25,
+        "rel_int": 53.0
+      },
+      {
+        "mz": 75.0,
+        "intensity": 1.07,
+        "rel_int": 11.0
+      },
+      {
+        "mz": 77.0,
+        "intensity": 2.02,
+        "rel_int": 20.0
+      },
+      {
+        "mz": 89.0,
+        "intensity": 3.8,
+        "rel_int": 38.0
+      },
+      {
+        "mz": 90.0,
+        "intensity": 2.28,
+        "rel_int": 23.0
+      },
+      {
+        "mz": 91.0,
+        "intensity": 99.99,
+        "rel_int": 999.0
+      },
+      {
+        "mz": 92.0,
+        "intensity": 71.54,
+        "rel_int": 715.0
+      },
+      {
+        "mz": 93.0,
+        "intensity": 5.41,
+        "rel_int": 54.0
+      }
+    ]
+  },
+  {
+    "accession": "MSBNK-Fac_Eng_Univ_Tokyo-JP006778",
+    "title": "ETHANOL; EI-B; MS",
+    "names": [
+      "ETHANOL"
+    ],
+    "formula": "C2H6O",
+    "exact_mass": 46.04186,
+    "smiles": "CCO",
+    "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3",
+    "instrument": "HITACHI RMU-7M",
+    "instrument_type": "EI-B",
+    "ionization_energy": "70 eV",
+    "ion_mode": "POSITIVE",
+    "authors": "TAJIMA S, GUNMA COLLEGE OF TECHNOLOGY",
+    "license": "CC BY-NC-SA",
+    "splash": "splash10-001j-9000000000-a705823ce4aeba7f89e1",
+    "num_peaks": 15,
+    "peaks": [
+      {
+        "mz": 14.0,
+        "intensity": 2.55,
+        "rel_int": 26.0
+      },
+      {
+        "mz": 15.0,
+        "intensity": 5.04,
+        "rel_int": 50.0
+      },
+      {
+        "mz": 19.0,
+        "intensity": 3.91,
+        "rel_int": 39.0
+      },
+      {
+        "mz": 26.0,
+        "intensity": 4.87,
+        "rel_int": 49.0
+      },
+      {
+        "mz": 27.0,
+        "intensity": 18.02,
+        "rel_int": 180.0
+      },
+      {
+        "mz": 28.0,
+        "intensity": 5.5,
+        "rel_int": 55.0
+      },
+      {
+        "mz": 29.0,
+        "intensity": 11.9,
+        "rel_int": 119.0
+      },
+      {
+        "mz": 30.0,
+        "intensity": 5.1,
+        "rel_int": 51.0
+      },
+      {
+        "mz": 31.0,
+        "intensity": 99.99,
+        "rel_int": 999.0
+      },
+      {
+        "mz": 32.0,
+        "intensity": 1.0,
+        "rel_int": 10.0
+      },
+      {
+        "mz": 42.0,
+        "intensity": 3.0,
+        "rel_int": 30.0
+      },
+      {
+        "mz": 43.0,
+        "intensity": 8.5,
+        "rel_int": 85.0
+      },
+      {
+        "mz": 45.0,
+        "intensity": 49.58,
+        "rel_int": 496.0
+      },
+      {
+        "mz": 46.0,
+        "intensity": 18.24,
+        "rel_int": 182.0
+      },
+      {
+        "mz": 47.0,
+        "intensity": 1.42,
+        "rel_int": 14.0
+      }
+    ]
+  },
+  {
+    "accession": "MSBNK-Fac_Eng_Univ_Tokyo-JP007680",
+    "title": "ACETONE; EI-B; MS",
+    "names": [
+      "ACETONE",
+      "2-PROPANONE"
+    ],
+    "formula": "C3H6O",
+    "exact_mass": 58.04186,
+    "smiles": "CC(C)=O",
+    "inchi": "InChI=1S/C3H6O/c1-3(2)4/h1-2H3",
+    "instrument": "HITACHI RMU-7M",
+    "instrument_type": "EI-B",
+    "ionization_energy": "70 eV",
+    "ion_mode": "POSITIVE",
+    "authors": "TAJIMA S, GUNMA COLLEGE OF TECHNOLOGY",
+    "license": "CC BY-NC-SA",
+    "splash": "splash10-0006-9000000000-5de48058c986d7c07ac3",
+    "num_peaks": 16,
+    "peaks": [
+      {
+        "mz": 14.0,
+        "intensity": 3.08,
+        "rel_int": 31.0
+      },
+      {
+        "mz": 15.0,
+        "intensity": 23.21,
+        "rel_int": 232.0
+      },
+      {
+        "mz": 26.0,
+        "intensity": 3.08,
+        "rel_int": 31.0
+      },
+      {
+        "mz": 27.0,
+        "intensity": 5.51,
+        "rel_int": 55.0
+      },
+      {
+        "mz": 28.0,
+        "intensity": 2.77,
+        "rel_int": 28.0
+      },
+      {
+        "mz": 29.0,
+        "intensity": 4.36,
+        "rel_int": 44.0
+      },
+      {
+        "mz": 39.0,
+        "intensity": 3.85,
+        "rel_int": 39.0
+      },
+      {
+        "mz": 41.0,
+        "intensity": 5.0,
+        "rel_int": 50.0
+      },
+      {
+        "mz": 42.0,
+        "intensity": 6.28,
+        "rel_int": 63.0
+      },
+      {
+        "mz": 43.0,
+        "intensity": 99.99,
+        "rel_int": 999.0
+      },
+      {
+        "mz": 44.0,
+        "intensity": 3.72,
+        "rel_int": 37.0
+      },
+      {
+        "mz": 55.0,
+        "intensity": 3.46,
+        "rel_int": 35.0
+      },
+      {
+        "mz": 56.0,
+        "intensity": 1.67,
+        "rel_int": 17.0
+      },
+      {
+        "mz": 57.0,
+        "intensity": 5.9,
+        "rel_int": 59.0
+      },
+      {
+        "mz": 58.0,
+        "intensity": 30.0,
+        "rel_int": 300.0
+      },
+      {
+        "mz": 59.0,
+        "intensity": 1.41,
+        "rel_int": 14.0
+      }
+    ]
+  },
+  {
+    "accession": "MSBNK-Fac_Eng_Univ_Tokyo-JP008922",
+    "title": "SEC-BUTYL BROMIDE; EI-B; MS",
+    "names": [
+      "SEC-BUTYL BROMIDE"
+    ],
+    "formula": "C4H9Br",
+    "exact_mass": 135.98876,
+    "smiles": "CCC(C)Br",
+    "inchi": "InChI=1S/C4H9Br/c1-3-4(2)5/h4H,3H2,1-2H3",
+    "instrument": "HITACHI RMU-6M",
+    "instrument_type": "EI-B",
+    "ionization_energy": "70 eV",
+    "ion_mode": "POSITIVE",
+    "authors": "YAMAMOTO M, DEP. CHEMISTRY, FAC. SCIENCE, NARA WOMEN'S UNIV.",
+    "license": "CC BY-NC-SA",
+    "splash": "splash10-0a6u-9000000000-615dd4e1e3d4c1a514a7",
+    "num_peaks": 22,
+    "peaks": [
+      {
+        "mz": 15.0,
+        "intensity": 1.2,
+        "rel_int": 12.0
+      },
+      {
+        "mz": 26.0,
+        "intensity": 4.2,
+        "rel_int": 42.0
+      },
+      {
+        "mz": 27.0,
+        "intensity": 19.9,
+        "rel_int": 199.0
+      },
+      {
+        "mz": 28.0,
+        "intensity": 0.57,
+        "rel_int": 6.0
+      },
+      {
+        "mz": 29.0,
+        "intensity": 48.2,
+        "rel_int": 482.0
+      },
+      {
+        "mz": 30.0,
+        "intensity": 1.3,
+        "rel_int": 13.0
+      },
+      {
+        "mz": 38.0,
+        "intensity": 2.0,
+        "rel_int": 20.0
+      },
+      {
+        "mz": 39.0,
+        "intensity": 1.31,
+        "rel_int": 13.0
+      },
+      {
+        "mz": 40.0,
+        "intensity": 1.6,
+        "rel_int": 16.0
+      },
+      {
+        "mz": 41.0,
+        "intensity": 54.6,
+        "rel_int": 546.0
+      },
+      {
+        "mz": 42.0,
+        "intensity": 2.5,
+        "rel_int": 25.0
+      },
+      {
+        "mz": 50.0,
+        "intensity": 0.18,
+        "rel_int": 2.0
+      },
+      {
+        "mz": 51.0,
+        "intensity": 1.3,
+        "rel_int": 13.0
+      },
+      {
+        "mz": 53.0,
+        "intensity": 1.6,
+        "rel_int": 16.0
+      },
+      {
+        "mz": 55.0,
+        "intensity": 4.7,
+        "rel_int": 47.0
+      },
+      {
+        "mz": 56.0,
+        "intensity": 0.89,
+        "rel_int": 9.0
+      },
+      {
+        "mz": 57.0,
+        "intensity": 99.99,
+        "rel_int": 999.0
+      },
+      {
+        "mz": 58.0,
+        "intensity": 4.1,
+        "rel_int": 41.0
+      },
+      {
+        "mz": 107.0,
+        "intensity": 1.2,
+        "rel_int": 12.0
+      },
+      {
+        "mz": 109.0,
+        "intensity": 0.1,
+        "rel_int": 1.0
+      },
+      {
+        "mz": 136.0,
+        "intensity": 1.2,
+        "rel_int": 12.0
+      },
+      {
+        "mz": 138.0,
+        "intensity": 1.2,
+        "rel_int": 12.0
+      }
+    ]
+  }
+]
