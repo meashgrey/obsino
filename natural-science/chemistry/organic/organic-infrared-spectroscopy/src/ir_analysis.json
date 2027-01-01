@@ -1,0 +1,759 @@
+{
+  "ethanol": {
+    "title": "Ethanol",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "64-17-5",
+    "formula": "C 2 H 6 O",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 1.121,
+    "picked_peaks": [
+      {
+        "wavenumber": 1066.0,
+        "intensity": 97.692
+      },
+      {
+        "wavenumber": 2974.0,
+        "intensity": 89.358
+      },
+      {
+        "wavenumber": 1394.0,
+        "intensity": 36.595
+      },
+      {
+        "wavenumber": 1406.0,
+        "intensity": 33.993
+      },
+      {
+        "wavenumber": 1254.0,
+        "intensity": 24.781
+      },
+      {
+        "wavenumber": 3674.0,
+        "intensity": 18.675
+      },
+      {
+        "wavenumber": 3662.0,
+        "intensity": 18.16
+      },
+      {
+        "wavenumber": 898.0,
+        "intensity": 15.399
+      },
+      {
+        "wavenumber": 458.0,
+        "intensity": 4.3
+      },
+      {
+        "wavenumber": 1934.0,
+        "intensity": 2.373
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 3674,
+        "wavenumber": 3674.0,
+        "intensity": 19.26,
+        "assignment": "O-H stretch (free alcohol, gas phase)",
+        "bond": "O-H",
+        "force_constant_N_per_m": 754.1,
+        "reduced_mass_kg": 1.5745281764311555e-27
+      },
+      {
+        "target": 2974,
+        "wavenumber": 2978.0,
+        "intensity": 89.18,
+        "assignment": "C-H stretch (sp3 CH3/CH2)",
+        "bond": "C-H",
+        "force_constant_N_per_m": 485.9,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 1066,
+        "wavenumber": 1066.0,
+        "intensity": 100.0,
+        "assignment": "C-O stretch",
+        "bond": "C-O",
+        "force_constant_N_per_m": 459.3,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 1394,
+        "wavenumber": 1394.0,
+        "intensity": 39.94,
+        "assignment": "CH3/CH2 deformation",
+        "bond": null
+      }
+    ]
+  },
+  "cyclohexane": {
+    "title": "Cyclohexane",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "110-82-7",
+    "formula": "C 6 H 12",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 0.4943,
+    "picked_peaks": [
+      {
+        "wavenumber": 2934.0,
+        "intensity": 87.817
+      },
+      {
+        "wavenumber": 2862.0,
+        "intensity": 27.311
+      },
+      {
+        "wavenumber": 1454.0,
+        "intensity": 6.403
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 2934,
+        "wavenumber": 2934.0,
+        "intensity": 100.0,
+        "assignment": "C-H stretch (sp3)",
+        "bond": "C-H",
+        "force_constant_N_per_m": 471.6,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 2862,
+        "wavenumber": 2862.0,
+        "intensity": 31.64,
+        "assignment": "C-H symmetric stretch",
+        "bond": "C-H",
+        "force_constant_N_per_m": 448.8,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 1454,
+        "wavenumber": 1458.0,
+        "intensity": 7.37,
+        "assignment": "CH2 scissoring",
+        "bond": null
+      }
+    ]
+  },
+  "acetone": {
+    "title": "Acetone",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "67-64-1",
+    "formula": "C 3 H 6 O",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 0.7866,
+    "picked_peaks": [
+      {
+        "wavenumber": 1738.0,
+        "intensity": 98.223
+      },
+      {
+        "wavenumber": 1214.0,
+        "intensity": 60.363
+      },
+      {
+        "wavenumber": 1370.0,
+        "intensity": 59.533
+      },
+      {
+        "wavenumber": 1230.0,
+        "intensity": 53.432
+      },
+      {
+        "wavenumber": 1438.0,
+        "intensity": 15.109
+      },
+      {
+        "wavenumber": 514.0,
+        "intensity": 13.791
+      },
+      {
+        "wavenumber": 2970.0,
+        "intensity": 13.68
+      },
+      {
+        "wavenumber": 3002.0,
+        "intensity": 12.044
+      },
+      {
+        "wavenumber": 2946.0,
+        "intensity": 10.839
+      },
+      {
+        "wavenumber": 906.0,
+        "intensity": 5.337
+      },
+      {
+        "wavenumber": 1094.0,
+        "intensity": 3.793
+      },
+      {
+        "wavenumber": 3458.0,
+        "intensity": 2.577
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 1738,
+        "wavenumber": 1738.0,
+        "intensity": 100.0,
+        "assignment": "C=O stretch (ketone)",
+        "bond": "C=O",
+        "force_constant_N_per_m": 1221.0,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 1370,
+        "wavenumber": 1366.0,
+        "intensity": 60.7,
+        "assignment": "CH3 symmetric bending",
+        "bond": null
+      },
+      {
+        "target": 1214,
+        "wavenumber": 1218.0,
+        "intensity": 61.05,
+        "assignment": "C-C / CH3 rock region",
+        "bond": null
+      }
+    ]
+  },
+  "acetophenone": {
+    "title": "Acetophenone",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "98-86-2",
+    "formula": "C 8 H 8 O",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 0.638,
+    "picked_peaks": [
+      {
+        "wavenumber": 1262.0,
+        "intensity": 101.117
+      },
+      {
+        "wavenumber": 1710.0,
+        "intensity": 94.303
+      },
+      {
+        "wavenumber": 1366.0,
+        "intensity": 33.968
+      },
+      {
+        "wavenumber": 590.0,
+        "intensity": 31.191
+      },
+      {
+        "wavenumber": 758.0,
+        "intensity": 27.692
+      },
+      {
+        "wavenumber": 690.0,
+        "intensity": 26.167
+      },
+      {
+        "wavenumber": 3078.0,
+        "intensity": 16.505
+      },
+      {
+        "wavenumber": 954.0,
+        "intensity": 14.858
+      },
+      {
+        "wavenumber": 1446.0,
+        "intensity": 13.307
+      },
+      {
+        "wavenumber": 1178.0,
+        "intensity": 9.048
+      },
+      {
+        "wavenumber": 1598.0,
+        "intensity": 8.726
+      },
+      {
+        "wavenumber": 1022.0,
+        "intensity": 7.255
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 1710,
+        "wavenumber": 1710.0,
+        "intensity": 92.17,
+        "assignment": "C=O stretch (conjugated aryl ketone)",
+        "bond": "C=O",
+        "force_constant_N_per_m": 1182.0,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 3078,
+        "wavenumber": 3074.0,
+        "intensity": 16.4,
+        "assignment": "aromatic C-H stretch",
+        "bond": "C-H",
+        "force_constant_N_per_m": 517.7,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 1598,
+        "wavenumber": 1598.0,
+        "intensity": 8.77,
+        "assignment": "aromatic C=C stretch (conjugated)",
+        "bond": "C=C",
+        "force_constant_N_per_m": 903.6,
+        "reduced_mass_kg": 9.9723673644663e-27
+      },
+      {
+        "target": 1262,
+        "wavenumber": 1262.0,
+        "intensity": 100.0,
+        "assignment": "aryl-C(=O) skeletal stretch",
+        "bond": null
+      },
+      {
+        "target": 690,
+        "wavenumber": 690.0,
+        "intensity": 28.06,
+        "assignment": "aromatic C-H out-of-plane bending",
+        "bond": null
+      }
+    ]
+  },
+  "ethyl-acetate": {
+    "title": "Ethyl Acetate",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "141-78-6",
+    "formula": "C 4 H 8 O 2",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 1.7991,
+    "picked_peaks": [
+      {
+        "wavenumber": 1242.0,
+        "intensity": 99.959
+      },
+      {
+        "wavenumber": 1770.0,
+        "intensity": 64.521
+      },
+      {
+        "wavenumber": 1758.0,
+        "intensity": 61.673
+      },
+      {
+        "wavenumber": 1054.0,
+        "intensity": 30.947
+      },
+      {
+        "wavenumber": 1374.0,
+        "intensity": 21.686
+      },
+      {
+        "wavenumber": 2994.0,
+        "intensity": 16.595
+      },
+      {
+        "wavenumber": 1466.0,
+        "intensity": 5.468
+      },
+      {
+        "wavenumber": 630.0,
+        "intensity": 3.937
+      },
+      {
+        "wavenumber": 926.0,
+        "intensity": 3.815
+      },
+      {
+        "wavenumber": 854.0,
+        "intensity": 2.755
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 1764,
+        "wavenumber": 1770.0,
+        "intensity": 66.82,
+        "assignment": "C=O stretch (ester; observed 1758/1770 doublet)",
+        "bond": "C=O",
+        "force_constant_N_per_m": 1266.4,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 1242,
+        "wavenumber": 1238.0,
+        "intensity": 100.0,
+        "assignment": "C-O stretch (ester C-O-C)",
+        "bond": "C-O",
+        "force_constant_N_per_m": 619.5,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 1054,
+        "wavenumber": 1054.0,
+        "intensity": 30.87,
+        "assignment": "C-O stretch (ethyl)",
+        "bond": "C-O",
+        "force_constant_N_per_m": 449.0,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 1374,
+        "wavenumber": 1374.0,
+        "intensity": 21.89,
+        "assignment": "CH3 bending",
+        "bond": null
+      }
+    ]
+  },
+  "acetic-acid": {
+    "title": "Acetic acid",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "64-19-7",
+    "formula": "C 2 H 4 O 2",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 1.397,
+    "picked_peaks": [
+      {
+        "wavenumber": 1802.0,
+        "intensity": 97.269
+      },
+      {
+        "wavenumber": 1778.0,
+        "intensity": 90.853
+      },
+      {
+        "wavenumber": 1178.0,
+        "intensity": 55.892
+      },
+      {
+        "wavenumber": 654.0,
+        "intensity": 28.323
+      },
+      {
+        "wavenumber": 534.0,
+        "intensity": 27.123
+      },
+      {
+        "wavenumber": 598.0,
+        "intensity": 23.605
+      },
+      {
+        "wavenumber": 566.0,
+        "intensity": 21.495
+      },
+      {
+        "wavenumber": 582.0,
+        "intensity": 20.886
+      },
+      {
+        "wavenumber": 3582.0,
+        "intensity": 19.92
+      },
+      {
+        "wavenumber": 514.0,
+        "intensity": 18.574
+      },
+      {
+        "wavenumber": 626.0,
+        "intensity": 18.211
+      },
+      {
+        "wavenumber": 3566.0,
+        "intensity": 17.155
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 1802,
+        "wavenumber": 1798.0,
+        "intensity": 100.0,
+        "assignment": "C=O stretch (carboxylic acid, gas-phase monomer)",
+        "bond": "C=O",
+        "force_constant_N_per_m": 1306.7,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 3582,
+        "wavenumber": 3582.0,
+        "intensity": 23.76,
+        "assignment": "O-H stretch (free acid)",
+        "bond": "O-H",
+        "force_constant_N_per_m": 716.8,
+        "reduced_mass_kg": 1.5745281764311555e-27
+      },
+      {
+        "target": 1178,
+        "wavenumber": 1178.0,
+        "intensity": 56.29,
+        "assignment": "C-O stretch",
+        "bond": "C-O",
+        "force_constant_N_per_m": 560.9,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 534,
+        "wavenumber": 534.0,
+        "intensity": 29.94,
+        "assignment": "O=C-O bending region",
+        "bond": null
+      }
+    ]
+  },
+  "toluene": {
+    "title": "Toluene",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "108-88-3",
+    "formula": "C 7 H 8",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 0.8674,
+    "picked_peaks": [
+      {
+        "wavenumber": 726.0,
+        "intensity": 94.154
+      },
+      {
+        "wavenumber": 3042.0,
+        "intensity": 57.537
+      },
+      {
+        "wavenumber": 3078.0,
+        "intensity": 40.277
+      },
+      {
+        "wavenumber": 694.0,
+        "intensity": 39.561
+      },
+      {
+        "wavenumber": 2938.0,
+        "intensity": 32.043
+      },
+      {
+        "wavenumber": 1494.0,
+        "intensity": 24.837
+      },
+      {
+        "wavenumber": 2886.0,
+        "intensity": 18.181
+      },
+      {
+        "wavenumber": 458.0,
+        "intensity": 14.005
+      },
+      {
+        "wavenumber": 1606.0,
+        "intensity": 13.309
+      },
+      {
+        "wavenumber": 1074.0,
+        "intensity": 7.008
+      },
+      {
+        "wavenumber": 1026.0,
+        "intensity": 6.769
+      },
+      {
+        "wavenumber": 1390.0,
+        "intensity": 5.093
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 3042,
+        "wavenumber": 3042.0,
+        "intensity": 57.53,
+        "assignment": "aromatic C-H stretch",
+        "bond": "C-H",
+        "force_constant_N_per_m": 507.0,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 2938,
+        "wavenumber": 2934.0,
+        "intensity": 32.13,
+        "assignment": "methyl C-H stretch",
+        "bond": "C-H",
+        "force_constant_N_per_m": 471.6,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 1606,
+        "wavenumber": 1606.0,
+        "intensity": 13.37,
+        "assignment": "aromatic C=C stretch",
+        "bond": "C=C",
+        "force_constant_N_per_m": 912.6,
+        "reduced_mass_kg": 9.9723673644663e-27
+      },
+      {
+        "target": 726,
+        "wavenumber": 726.0,
+        "intensity": 100.0,
+        "assignment": "aromatic C-H out-of-plane bending",
+        "bond": null
+      },
+      {
+        "target": 694,
+        "wavenumber": 726.0,
+        "intensity": 100.0,
+        "assignment": "aromatic ring out-of-plane bending",
+        "bond": null
+      }
+    ]
+  },
+  "phenol": {
+    "title": "Phenol",
+    "state": "gas",
+    "origin": "Sadtler Research Labs Under US-EPA Contract",
+    "owner": "NIST Standard Reference Data Program",
+    "cas": "108-95-2",
+    "formula": "C 6 H 6 O",
+    "yunits": "ABSORBANCE",
+    "npoints": 880,
+    "max_absorbance": 0.9384,
+    "picked_peaks": [
+      {
+        "wavenumber": 1186.0,
+        "intensity": 100.857
+      },
+      {
+        "wavenumber": 1602.0,
+        "intensity": 69.51
+      },
+      {
+        "wavenumber": 750.0,
+        "intensity": 59.356
+      },
+      {
+        "wavenumber": 1258.0,
+        "intensity": 58.898
+      },
+      {
+        "wavenumber": 1498.0,
+        "intensity": 48.686
+      },
+      {
+        "wavenumber": 3650.0,
+        "intensity": 44.411
+      },
+      {
+        "wavenumber": 686.0,
+        "intensity": 28.924
+      },
+      {
+        "wavenumber": 1334.0,
+        "intensity": 23.834
+      },
+      {
+        "wavenumber": 3058.0,
+        "intensity": 21.977
+      },
+      {
+        "wavenumber": 818.0,
+        "intensity": 19.05
+      },
+      {
+        "wavenumber": 502.0,
+        "intensity": 17.373
+      },
+      {
+        "wavenumber": 1062.0,
+        "intensity": 9.785
+      }
+    ],
+    "diagnostics": [
+      {
+        "target": 3650,
+        "wavenumber": 3650.0,
+        "intensity": 44.37,
+        "assignment": "O-H stretch (free phenol, gas phase)",
+        "bond": "O-H",
+        "force_constant_N_per_m": 744.3,
+        "reduced_mass_kg": 1.5745281764311555e-27
+      },
+      {
+        "target": 3058,
+        "wavenumber": 3058.0,
+        "intensity": 22.13,
+        "assignment": "aromatic C-H stretch",
+        "bond": "C-H",
+        "force_constant_N_per_m": 512.3,
+        "reduced_mass_kg": 1.5441422975050446e-27
+      },
+      {
+        "target": 1602,
+        "wavenumber": 1602.0,
+        "intensity": 70.11,
+        "assignment": "aromatic C=C stretch",
+        "bond": "C=C",
+        "force_constant_N_per_m": 908.1,
+        "reduced_mass_kg": 9.9723673644663e-27
+      },
+      {
+        "target": 1258,
+        "wavenumber": 1258.0,
+        "intensity": 59.54,
+        "assignment": "C-O stretch (phenol)",
+        "bond": "C-O",
+        "force_constant_N_per_m": 639.7,
+        "reduced_mass_kg": 1.1392210315180031e-26
+      },
+      {
+        "target": 750,
+        "wavenumber": 750.0,
+        "intensity": 63.6,
+        "assignment": "aromatic C-H out-of-plane bending",
+        "bond": null
+      }
+    ]
+  },
+  "summary": {
+    "carbonyl_ordering": {
+      "acetone": {
+        "wavenumber": 1738.0,
+        "assignment": "C=O stretch (ketone)",
+        "force_constant_N_per_m": 1221.0
+      },
+      "acetophenone": {
+        "wavenumber": 1710.0,
+        "assignment": "C=O stretch (conjugated aryl ketone)",
+        "force_constant_N_per_m": 1182.0
+      },
+      "ethyl-acetate": {
+        "wavenumber": 1770.0,
+        "assignment": "C=O stretch (ester; observed 1758/1770 doublet)",
+        "force_constant_N_per_m": 1266.4
+      },
+      "acetic-acid": {
+        "wavenumber": 1798.0,
+        "assignment": "C=O stretch (carboxylic acid, gas-phase monomer)",
+        "force_constant_N_per_m": 1306.7
+      }
+    },
+    "carbonyl_shift_vs_acetone": {
+      "acetone": 0.0,
+      "acetophenone": -28.0,
+      "ethyl-acetate": 32.0,
+      "acetic-acid": 60.0
+    }
+  }
+}

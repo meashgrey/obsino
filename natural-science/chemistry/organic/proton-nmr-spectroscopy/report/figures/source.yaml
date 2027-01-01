@@ -1,0 +1,89 @@
+# Source records for local figures in report/figures/.
+# Every image used in the report has an entry here and a caption citation.
+
+- file: chemical-shift-map.svg
+  source:
+    title: "Typical 1H chemical-shift ranges compiled from standard organic NMR reference tables"
+    authors: ["locally generated compilation"]
+    year: 2026
+    doi: null
+    url: null
+    license: "Project-local (MIT)"
+  generated_by: "src/make_figures.py"
+  script: "figure_shift_map"
+  data: "Representative ranges from Silverstein, Pavia, and Claridge NMR reference tables; values are typical ranges, not fitted data."
+
+- file: simulated-h1-spectra.svg
+  source:
+    title: "First-order 1H NMR model spectra simulated at 400 MHz"
+    authors: ["locally generated simulation"]
+    year: 2026
+    doi: null
+    url: null
+    license: "Project-local (MIT)"
+  generated_by: "src/make_figures.py"
+  script: "figure_simulated_spectra"
+  data: "Representative chemical shifts and J values for ethyl acetate, isopropyl acetate, acetaldehyde, and ethanol; Lorentzian line sums from src/nmr_analysis.json."
+
+- file: pascal-multiplets.svg
+  source:
+    title: "Pascal-triangle intensity patterns for first-order multiplets"
+    authors: ["locally generated simulation"]
+    year: 2026
+    doi: null
+    url: null
+    license: "Project-local (MIT)"
+  generated_by: "src/make_figures.py"
+  script: "figure_pascal"
+  data: "Binomial coefficients C(n,k) normalized to unit total intensity for n = 1..6 equivalent spin-1/2 neighbours."
+
+- file: strong-coupling-roofing.svg
+  source:
+    title: "Exact two-spin Hamiltonian: strong-coupling roof effect"
+    authors: ["locally generated simulation"]
+    year: 2026
+    doi: null
+    url: null
+    license: "Project-local (MIT)"
+  generated_by: "src/make_figures.py"
+  script: "figure_strong_coupling"
+  data: "Exact diagonalization of H = nu1 Iz1 + nu2 Iz2 + J I1.I2 in src/analyse_nmr.py; J = 7 Hz, Delta nu/J series from 0.5 to 100."
+
+- file: real-h1-spectra.svg
+  source:
+    title: "Real 1H NMR spectra of four organic compounds"
+    authors: ["ChemInfo / nmrium open data contributors"]
+    dataset: "cheminfo/nmrium public/data JCAMP-DX processed 1H NMR records"
+    year: 2021
+    doi: null
+    url: "https://github.com/cheminfo/nmrium"
+    license: "MIT License (Copyright (c) 2021 ChemInfo)"
+    records:
+      - compound: "ethylbenzene"
+        local_file: "src/data/nmr/ethylbenzene-1h.jdx"
+        url: "https://github.com/cheminfo/nmrium/blob/main/public/data/ethylbenzene/1h.jdx"
+        nucleus: "1H"
+        frequency_MHz: 400.082470657773
+        solvent: "DMSO-d6"
+      - compound: "ethyl vinyl ether"
+        local_file: "src/data/nmr/ethyl-vinyl-ether-1h.jdx"
+        url: "https://github.com/cheminfo/nmrium/blob/main/public/data/ethylvinylether/1h.jdx"
+        nucleus: "1H"
+        frequency_MHz: 400.112
+        solvent: "DMSO-d6"
+      - compound: "aspirin"
+        local_file: "src/data/nmr/aspirin-1h.dx"
+        url: "https://github.com/cheminfo/nmrium/blob/main/public/data/50-78-2/1h.dx"
+        nucleus: "1H"
+        frequency_MHz: 300.132250975
+        solvent: "CDCl3"
+      - compound: "N-Boc-L-alanine"
+        local_file: "src/data/nmr/boc-alanine-1h.jdx"
+        url: "https://github.com/cheminfo/nmrium/blob/main/public/data/BocAA/1h.jdx"
+        nucleus: "1H"
+        frequency_MHz: 400.1388
+        solvent: "DMSO-d6"
+  generated_by: "src/make_figures.py"
+  script: "figure_real_spectra"
+  data: "Processed real 1H NMR JCAMP-DX records parsed by src/parse_real_nmr.py"
+  retrieved: "2027-01-01"

@@ -1,0 +1,86 @@
+# Source records for local figures in report/figures/.
+# Every image used in the report has an entry here and a caption citation.
+
+- file: real-ir-spectra.svg
+  source:
+    title: "Real NIST WebBook gas-phase infrared spectra of eight organic compounds"
+    authors: ["NIST Mass Spectrometry Data Center", "Sadtler Research Labs under US-EPA Contract"]
+    database: "NIST Chemistry WebBook, NIST Standard Reference Database Number 69"
+    publisher: "National Institute of Standards and Technology"
+    year: 1997
+    doi: "10.18434/T4D303"
+    url: "https://webbook.nist.gov/chemistry/"
+    license: "NIST Standard Reference Data Program; all rights reserved (local experimental records not redistributed)"
+    records:
+      - compound: "ethanol"
+        cas: "64-17-5"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C64175&Index=0&Type=IR"
+        local_file: "src/data/nist/ethanol.txt"
+        state: "gas"
+      - compound: "cyclohexane"
+        cas: "110-82-7"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C110827&Index=0&Type=IR"
+        local_file: "src/data/nist/cyclohexane.txt"
+        state: "gas"
+      - compound: "acetone"
+        cas: "67-64-1"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C67641&Index=0&Type=IR"
+        local_file: "src/data/nist/acetone.txt"
+        state: "gas"
+      - compound: "acetophenone"
+        cas: "98-86-2"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C98862&Index=0&Type=IR"
+        local_file: "src/data/nist/acetophenone.txt"
+        state: "gas"
+      - compound: "ethyl acetate"
+        cas: "141-78-6"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C141786&Index=0&Type=IR"
+        local_file: "src/data/nist/ethyl-acetate.txt"
+        state: "gas"
+      - compound: "acetic acid"
+        cas: "64-19-7"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C64197&Index=0&Type=IR"
+        local_file: "src/data/nist/acetic-acid.txt"
+        state: "gas"
+      - compound: "toluene"
+        cas: "108-88-3"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C108883&Index=0&Type=IR"
+        local_file: "src/data/nist/toluene.txt"
+        state: "gas"
+      - compound: "phenol"
+        cas: "108-95-2"
+        url: "https://webbook.nist.gov/cgi/cbook.cgi?JCAMP=C108952&Index=0&Type=IR"
+        local_file: "src/data/nist/phenol.txt"
+        state: "gas"
+  generated_by: "src/make_figures.py"
+  script: "figure_spectra"
+  data: "src/parsed_ir.json normalized absorbance and src/ir_analysis.json diagnostic bands"
+  retrieved: "2027-01-01"
+
+- file: diagnostic-frequency-shifts.svg
+  source:
+    title: "Carbonyl and O-H stretching frequencies from real gas-phase IR spectra"
+    authors: ["NIST Mass Spectrometry Data Center", "Sadtler Research Labs under US-EPA Contract"]
+    database: "NIST Chemistry WebBook, NIST Standard Reference Database Number 69"
+    publisher: "National Institute of Standards and Technology"
+    year: 1997
+    doi: "10.18434/T4D303"
+    url: "https://webbook.nist.gov/chemistry/"
+    license: "NIST Standard Reference Data Program; all rights reserved (local experimental records not redistributed)"
+  generated_by: "src/make_figures.py"
+  script: "figure_diagnostic_shifts"
+  data: "src/ir_analysis.json diagnostic bands extracted from real record peak grids"
+
+- file: effective-force-constants.svg
+  source:
+    title: "Effective harmonic force constants computed from observed gas-phase IR band positions"
+    authors: ["NIST Mass Spectrometry Data Center", "Sadtler Research Labs under US-EPA Contract"]
+    database: "NIST Chemistry WebBook, NIST Standard Reference Database Number 69"
+    publisher: "National Institute of Standards and Technology"
+    year: 1997
+    doi: "10.18434/T4D303"
+    url: "https://webbook.nist.gov/chemistry/"
+    license: "NIST Standard Reference Data Program; all rights reserved (local experimental records not redistributed)"
+  generated_by: "src/make_figures.py"
+  script: "figure_force_constants"
+  data: "Effective force constants k = mu (2 pi c wavenumber)^2 computed in src/analyse_ir.py"

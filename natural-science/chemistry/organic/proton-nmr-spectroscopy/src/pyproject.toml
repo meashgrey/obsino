@@ -1,0 +1,11 @@
+[project]
+name = "proton-nmr-spectroscopy"
+version = "0.1.0"
+description = "First-order multiplet simulation and exact two-spin Hamiltonian analysis for 1H NMR"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "matplotlib>=3.9",
+  "jcamp>=0.4",
+]
