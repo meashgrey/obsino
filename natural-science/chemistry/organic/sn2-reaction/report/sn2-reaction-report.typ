@@ -314,62 +314,6 @@ transition-state region.
   [2021], [Wester], [Fifty-year review of gas-phase nucleophilic substitution],
 )
 
-= Original literature figures
-
-The local `ferref` library was searched for the cited works and the following
-open-access PDFs were attached with the contact email supplied for Unpaywall:
-
-- P. Walden (1896), `walden1896.pdf` - full original scan available;
-- T. A. Hamlin, M. Swart, F. M. Bickelhaupt (2018), `hamlin2018.pdf` - open
-  access via PubMed Central;
-- R. Wester (2021/2022), `wester2021.pdf` - open access via PubMed Central.
-
-The other historical J. Chem. Soc. papers and the 2008 *Science* paper had no
-open-access PDF listed by Unpaywall. The five excerpts below are rendered from
-the attached original PDFs at 200 dpi and kept locally in `figures/`. Exact
-citations, licenses, and source PDF paths are recorded in `figures/source.yaml`.
-
-#figure(
-  image("figures/walden1896-p133-title.png", width: 62%),
-  caption: [Walden's original 1896 title page and opening paragraph.
-    Source: P. Walden, *Ber. Dtsch. Chem. Ges.* 29(1), 133-138 (1896),
-    page 133, DOI: 10.1002/cber.18960290127. Local PDF from `ferref` /
-    Unpaywall.],
-)
-
-#figure(
-  image("figures/walden1896-p138-walden-cycle.png", width: 62%),
-  caption: [Walden's own description of the inversion cycle on page 138.
-    Source: P. Walden, *Ber. Dtsch. Chem. Ges.* 29(1), 133-138 (1896),
-    page 138, DOI: 10.1002/cber.18960290127. Local PDF from `ferref` /
-    Unpaywall.],
-)
-
-#figure(
-  image("figures/hamlin2018-scheme1-general-sn2.png", width: 86%),
-  caption: [General S#sub[N]2 reaction scheme, Scheme 1.
-    Source: T. A. Hamlin, M. Swart, F. M. Bickelhaupt, *ChemPhysChem* 19,
-    1315-1330 (2018), Scheme 1, page 1316, DOI: 10.1002/cphc.201701363.
-    Open access (CC BY-NC) via `ferref` / PubMed Central.],
-)
-
-#figure(
-  image("figures/hamlin2018-scheme2-energy-profile.png", width: 72%),
-  caption: [Typical double-well S#sub[N]2 energy profile showing reactant
-    complex RC, transition state TS, product complex PC, and products P,
-    Scheme 2. Source: T. A. Hamlin, M. Swart, F. M. Bickelhaupt,
-    *ChemPhysChem* 19, 1315-1330 (2018), Scheme 2, page 1316,
-    DOI: 10.1002/cphc.201701363. Open access (CC BY-NC) via `ferref` /
-    PubMed Central.],
-)
-
-#figure(
-  image("figures/wester2021-figure1-double-well.png", width: 100%),
-  caption: [Double-well potential of a typical gas-phase S#sub[N]2 reaction,
-    Figure 1. Source: R. Wester, *Mass Spectrometry Reviews* 41, 627-644
-    (2022; online 2021), Figure 1, page 629, DOI: 10.1002/mas.21705. Open
-    access (CC BY-NC-ND) via `ferref` / PubMed Central.],
-)
 
 = Synthesis
 

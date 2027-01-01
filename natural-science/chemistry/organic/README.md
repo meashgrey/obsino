@@ -14,9 +14,14 @@ natural-science/chemistry/organic/<object-slug>/
         └── source.yaml
 ```
 
-Current objects are `sn1-reaction/`, `sn2-reaction/`, `e1-reaction/`, and
-`e2-reaction/`, with reports
+Current objects are `sn1-reaction/`, `sn2-reaction/`, `e1-reaction/`,
+`e2-reaction/`, and `organic-mass-spectrometry/`, with reports
 `report/sn1-reaction-report.typ`, `report/sn2-reaction-report.typ`,
-`report/e1-reaction-report.typ`, and `report/e2-reaction-report.typ`.
+`report/e1-reaction-report.typ`, `report/e2-reaction-report.typ`, and
+`report/organic-mass-spectrometry-report.typ`.
+
+Report figures must be SVG files; raster images (PNG, JPEG, WebP, GIF, BMP,
+TIFF) are not permitted in this branch. Prefer hand-authored or generated SVG
+diagrams over screenshots of external figures.
 
 Start from the repository-level `.templates/` folder.
